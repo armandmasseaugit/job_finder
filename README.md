@@ -21,7 +21,7 @@ docker build -t cv-analyzer .
 docker run -p 8000:8000 -e ANTHROPIC_API_KEY=... cv-analyzer
 ```
 
-The server listens on `$PORT` (default `8000`). CI builds the image on every pull request and pushes it to `ghcr.io/armandmasseaugit/cv-analyzer` (`latest` and `sha-<commit>`) on `main`.
+The server listens on `$PORT` (default `8000`). CI builds the image on every pull request and pushes it to `ghcr.io/armandmasseaugit/cv-analyzer` tagged `<short-sha>-<run-number>` (e.g. `84c05dc-57`) on `main`.
 
 ## Tests
 
