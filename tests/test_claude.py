@@ -45,6 +45,22 @@ def test_maps_structured_output_to_domain():
     assert "<cv>\nmy cv\n</cv>" in client.kwargs["messages"][0]["content"]
 
 
+def test_haiku_gets_no_fallback_or_effort_options():
+    client = FakeClient(_response(OUTPUT))
+
+    ClaudeCVAnalyzer(client, model="claude-haiku-5-5").analyze("cv")
+
+    assert not {"betas", "fallbacks", "output_config"} & client.kwargs.keys()
+
+
+def test_other_models_get_the_refusal_fallback():
+    client = FakeClient(_response(OUTPUT))
+
+    ClaudeCVAnalyzer(client, model="claude-sonnet-5-5").analyze("cv")
+
+    assert client.kwargs["fallbacks"] == "default"
+
+
 @pytest.mark.parametrize(
     "client",
     [

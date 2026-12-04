@@ -8,18 +8,21 @@ import os
 import anthropic
 
 from cv_analyzer.adapters.api import create_app
-from cv_analyzer.adapters.claude import DEFAULT_MODEL, ClaudeCVAnalyzer
+from cv_analyzer.adapters.claude import DEFAULT_MODEL as DEFAULT_ANALYSIS_MODEL
+from cv_analyzer.adapters.claude import ClaudeCVAnalyzer
+from cv_analyzer.adapters.claude_jobs import DEFAULT_MODEL as DEFAULT_JOBS_MODEL
 from cv_analyzer.adapters.claude_jobs import ClaudeJobSearch
 from cv_analyzer.adapters.extraction import FileTextExtractor
 from cv_analyzer.adapters.quota import DailyQuota
 from cv_analyzer.domain.service import CVAnalysisService
 
 client = anthropic.Anthropic()
-model = os.environ.get("CLAUDE_MODEL", DEFAULT_MODEL)
+analysis_model = os.environ.get("ANALYSIS_MODEL", DEFAULT_ANALYSIS_MODEL)
+jobs_model = os.environ.get("JOBS_MODEL", DEFAULT_JOBS_MODEL)
 service = CVAnalysisService(
     FileTextExtractor(),
-    ClaudeCVAnalyzer(client, model=model),
-    ClaudeJobSearch(client, model=model),
+    ClaudeCVAnalyzer(client, model=analysis_model),
+    ClaudeJobSearch(client, model=jobs_model),
     # Each request calls Claude: cap the daily spend per visitor and overall.
     DailyQuota(
         per_user=int(os.environ.get("DAILY_LIMIT_PER_USER", "10")),
