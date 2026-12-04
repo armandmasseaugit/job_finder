@@ -15,7 +15,7 @@ uv run uvicorn cv_analyzer.main:app --reload
 
 Then open http://localhost:8000.
 
-API: `GET /health` (no LLM call), `POST /api/analyze` (multipart `file`) and `POST /api/jobs` (multipart `file`, optional `location`). Job search only returns offers whose link appeared in the web search results, to filter out invented URLs.
+API: `GET /health` (no LLM call), `GET /api/usage` (the caller's `limit` and `remaining` requests today), `POST /api/analyze` (multipart `file`) and `POST /api/jobs` (multipart `file`, optional `location`). Job search only returns offers whose link appeared in the web search results, to filter out invented URLs.
 
 Usage limits (each request calls Claude): `DAILY_LIMIT_PER_USER` requests per visitor IP per day (default `10`, analyses and job searches together) and `DAILY_LIMIT_TOTAL` for the whole service (default `300`). Over the limit the API answers `429`. Counters live in memory: they reset at midnight UTC and on restart, which is fine for a single instance.
 
