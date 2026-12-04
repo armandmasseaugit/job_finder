@@ -32,7 +32,8 @@ def create_app(
     if allowed_origins:
         app.add_middleware(
             CORSMiddleware,
-            allow_origins=list(allowed_origins),
+            # Browsers send the origin without a trailing slash.
+            allow_origins=[origin.rstrip("/") for origin in allowed_origins],
             allow_methods=["GET", "POST"],
             allow_headers=["*"],
         )
