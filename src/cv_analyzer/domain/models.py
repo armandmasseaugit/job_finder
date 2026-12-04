@@ -21,6 +21,19 @@ class Analysis:
             raise ValueError(f"score must be between 0 and 100, got {self.score}")
 
 
+@dataclass(frozen=True)
+class JobOffer:
+    title: str
+    company: str
+    location: str
+    url: str
+    fit: str
+
+    def __post_init__(self) -> None:
+        if not self.url.startswith(("https://", "http://")):
+            raise ValueError(f"url must be an http(s) link, got {self.url!r}")
+
+
 class CVError(Exception):
     """The provided CV cannot be analyzed (user error)."""
 
@@ -35,3 +48,7 @@ class UnreadableCVError(CVError):
 
 class AnalysisFailedError(Exception):
     """The analyzer could not produce an analysis (system error)."""
+
+
+class JobSearchFailedError(Exception):
+    """The job search could not produce results (system error)."""
