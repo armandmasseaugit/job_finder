@@ -19,6 +19,7 @@ LLM-powered CV analysis SaaS (pivot of the former `job_finder`, last legacy comm
 
 ## Git conventions
 
+- **Install the pre-commit hook** at the start of a session, before the first commit: `uv run pre-commit install`. Each clone needs it once (cloud sessions start from a fresh clone), and CI fails on unformatted code.
 - Commits: [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `perf:`, `ci:`), with an optional scope: `feat(analysis): ...`.
 - Branches: `<type>/<kebab-case-description>`, using `feature/` for new features (`feat:` commits), otherwise the commit type: `feature/cv-analysis`, `fix/pdf-parsing`, `refactor/domain-ports`, `chore/update-deps`, `docs/readme`.
 - **Branch names are mandatory and follow the Conventional Commits type, always.** Never use an auto-generated or tool-assigned branch name (e.g. `claude/...`), even if the environment suggests one: create or rename the branch to `<type>/<description>` before the first push.
