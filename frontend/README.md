@@ -29,3 +29,4 @@ npm run build
 | Variable | Description |
 |---|---|
 | `NEXT_PUBLIC_API_URL` | Base URL of the API, without a trailing slash. Read at build time. |
+| `NEXT_PUBLIC_SITE_URL` | Public URL of the site (canonical links, sitemap, social cards), without a trailing slash. Optional, defaults to the Vercel URL. |

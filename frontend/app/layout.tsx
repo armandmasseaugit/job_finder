@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const serif = Newsreader({
   subsets: ["latin"],
@@ -19,10 +20,23 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
 });
 
+const TITLE = "CV Analyzer — your CV, read like a recruiter reads it";
+const DESCRIPTION =
+  "Upload your CV and get a score out of 100, an honest verdict and the changes that matter most.";
+
 export const metadata: Metadata = {
-  title: "CV Analyzer — your CV, read like a recruiter reads it",
-  description:
-    "Upload your CV and get a score out of 100, an honest verdict and the changes that matter most.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "CV Analyzer",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+  },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
