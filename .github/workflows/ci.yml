@@ -6,17 +6,17 @@ on:
   pull_request:
 
 jobs:
-  # Formats the code and pushes the result to the PR branch when needed.
+  # Formats the code and pushes the result when needed on trusted main pushes.
   # Pushes made with GITHUB_TOKEN do not trigger a new workflow run.
   format:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.ref }}
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - run: uv run ruff format .
