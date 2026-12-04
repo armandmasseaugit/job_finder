@@ -65,6 +65,8 @@ jobs:
   docker:
     needs: test
     runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.meta.outputs.tags }}
     permissions:
       contents: read
       packages: write
@@ -90,3 +92,23 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Deploys the exact image just pushed. The Render service must be image-backed
+  # and its deploy hook URL stored in the RENDER_DEPLOY_HOOK_URL secret.
+  deploy:
+    if: github.event_name == 'push'
+    needs: docker
+    runs-on: ubuntu-latest
+    concurrency: render-deploy
+    steps:
+      - name: Trigger Render deploy
+        env:
+          HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          IMAGE: ${{ needs.docker.outputs.image }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "::error::RENDER_DEPLOY_HOOK_URL secret is not set."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --get "$HOOK_URL" \
+            --data-urlencode "imgURL=$IMAGE"
