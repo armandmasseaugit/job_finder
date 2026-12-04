@@ -81,3 +81,10 @@ def test_uses_client_ip_as_user_id(client, quota, forwarded, expected):
     )
 
     assert quota.consumed == [expected]
+
+
+def test_health(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
