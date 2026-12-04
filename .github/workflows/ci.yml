@@ -41,13 +41,23 @@ jobs:
       - run: uv run ruff check --output-format=github .
         continue-on-error: true
 
+  # Blocking: security rules (Bandit equivalent) must pass.
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check --select S --output-format=github .
+
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
-      - run: uv run pytest
+      # Fails below the coverage threshold set in pyproject.toml.
+      - run: uv run pytest --cov
 
   commits:
     if: github.event_name == 'pull_request'
