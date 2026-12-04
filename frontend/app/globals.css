@@ -85,9 +85,10 @@ main {
 }
 .form input {
   padding: 16px;
-  border: 2px dashed #6b7280;
+  border: 2px dashed var(--ink-muted);
   border-radius: 12px;
   width: 100%;
+  color: var(--ink);
 }
 .form button {
   padding: 14px;
@@ -107,8 +108,8 @@ main {
   color: #dc2626;
 }
 .card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px;
   margin-top: 16px;
@@ -131,5 +132,5 @@ main {
 }
 .score small {
   font-size: 1rem;
-  color: #6b7280;
+  color: var(--ink-muted);
 }
