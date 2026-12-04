@@ -18,4 +18,4 @@ SaaS d'analyse de CV propulsé par des LLM (pivot de l'ancien `job_finder`, tagu
 ## Conventions git
 
 - Commits : [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `perf:`, `ci:`), avec un scope optionnel : `feat(analysis): ...`.
-- Branches : préfixées par le type du commit, `<type>/<description-courte>` : `feat/cv-analysis`, `fix/pdf-parsing`, `refactor/domain-ports`, `chore/update-deps`.
+- Branches : `<type>/<description-en-kebab-case>`, avec `feature/` pour les nouveautés (commits `feat:`), sinon le type du commit : `feature/cv-analysis`, `fix/pdf-parsing`, `refactor/domain-ports`, `chore/update-deps`, `docs/readme`.
