@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from cv_analyzer.domain.models import Analysis
+from cv_analyzer.domain.models import Analysis, JobOffer
 
 
 class TextExtractor(Protocol):
@@ -17,4 +17,13 @@ class TextExtractor(Protocol):
 class CVAnalyzer(Protocol):
     def analyze(self, cv_text: str) -> Analysis:
         """Analyze the text of a CV. Raise AnalysisFailedError."""
+        ...
+
+
+class JobSearch(Protocol):
+    def search(self, cv_text: str, location: str) -> tuple[JobOffer, ...]:
+        """Find job offers matching the CV, near `location` if not empty.
+
+        Raise JobSearchFailedError.
+        """
         ...

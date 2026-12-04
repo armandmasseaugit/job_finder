@@ -1,6 +1,8 @@
 import pytest
 
-from cv_analyzer.domain.models import Advice, Analysis
+from cv_analyzer.adapters.extraction import FileTextExtractor
+from cv_analyzer.domain.models import Advice, Analysis, JobOffer
+from cv_analyzer.domain.service import CVAnalysisService
 
 CV_TEXT = (
     "Jane Doe - Python Developer\n"
@@ -30,3 +32,31 @@ class FakeAnalyzer:
 @pytest.fixture
 def analyzer() -> FakeAnalyzer:
     return FakeAnalyzer()
+
+
+OFFER = JobOffer(
+    title="Backend Developer",
+    company="Acme",
+    location="Lyon",
+    url="https://jobs.example.com/1",
+    fit="Python and FastAPI.",
+)
+
+
+class FakeJobSearch:
+    def __init__(self) -> None:
+        self.received: tuple[str, str] | None = None
+
+    def search(self, cv_text: str, location: str) -> tuple[JobOffer, ...]:
+        self.received = (cv_text, location)
+        return (OFFER,)
+
+
+@pytest.fixture
+def job_search() -> FakeJobSearch:
+    return FakeJobSearch()
+
+
+@pytest.fixture
+def service(analyzer, job_search) -> CVAnalysisService:
+    return CVAnalysisService(FileTextExtractor(), analyzer, job_search)

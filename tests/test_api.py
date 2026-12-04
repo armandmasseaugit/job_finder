@@ -2,14 +2,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from cv_analyzer.adapters import api
-from cv_analyzer.adapters.extraction import FileTextExtractor
-from cv_analyzer.domain.service import CVAnalysisService
 from tests.conftest import CV_TEXT
 
 
 @pytest.fixture
-def client(analyzer):
-    return TestClient(api.create_app(CVAnalysisService(FileTextExtractor(), analyzer)))
+def client(service):
+    return TestClient(api.create_app(service))
 
 
 def test_returns_analysis(client):
@@ -20,6 +18,19 @@ def test_returns_analysis(client):
     assert response.json()["advice"][0]["title"] == "Add a summary"
 
 
+def test_returns_job_offers(client, job_search):
+    response = client.post(
+        "/api/jobs",
+        files={"file": ("cv.txt", CV_TEXT.encode())},
+        data={"location": "Lyon"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["offers"][0]["url"] == "https://jobs.example.com/1"
+    assert job_search.received == (CV_TEXT, "Lyon")
+
+
+@pytest.mark.parametrize("endpoint", ["/api/analyze", "/api/jobs"])
 @pytest.mark.parametrize(
     ("filename", "content", "status"),
     [
@@ -28,8 +39,8 @@ def test_returns_analysis(client):
         ("cv.txt", b"x" * (api.MAX_UPLOAD_BYTES + 1), 413),
     ],
 )
-def test_maps_errors_to_http_status(client, filename, content, status):
-    response = client.post("/api/analyze", files={"file": (filename, content)})
+def test_maps_errors_to_http_status(client, endpoint, filename, content, status):
+    response = client.post(endpoint, files={"file": (filename, content)})
 
     assert response.status_code == status
     assert response.json()["detail"]
