@@ -1,14 +1,65 @@
+import Link from "next/link";
 import Analyzer from "./analyzer";
+
+const STEPS = [
+  {
+    title: "Upload",
+    text: "PDF, DOCX or plain text, up to 5 MB. No account needed.",
+  },
+  {
+    title: "Read",
+    text: "Your CV is read end to end: structure, clarity, impact and the signals recruiters scan for.",
+  },
+  {
+    title: "Fix",
+    text: "You get a score, a straight verdict and the few changes that will move it the most.",
+  },
+];
 
 export default function Home() {
   return (
-    <main>
-      <h1>CV Analyzer</h1>
-      <p className="lead">
-        Upload your CV (PDF, DOCX or TXT) and get a score, a verdict and
-        concrete advice.
-      </p>
-      <Analyzer />
-    </main>
+    <>
+      <header className="masthead">
+        <Link href="/" className="wordmark" aria-label="CV Analyzer, home">
+          CV<span className="wordmark-mark">/</span>Analyzer
+        </Link>
+        <span className="masthead-note">Free · no account needed</span>
+      </header>
+
+      <main className="page">
+        <section className="hero">
+          <p className="eyebrow">CV review</p>
+          <h1>
+            Your CV, read the way a recruiter <em>actually</em> reads it.
+          </h1>
+          <p className="lead">
+            Upload it. In under a minute you get a score out of 100, an honest
+            verdict and the changes that matter most.
+          </p>
+        </section>
+
+        <Analyzer />
+
+        <section className="steps" aria-labelledby="how">
+          <h2 id="how" className="section-title">
+            How it works
+          </h2>
+          <ol>
+            {STEPS.map((step, i) => (
+              <li key={step.title}>
+                <span className="step-number">0{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <span>CV Analyzer</span>
+        <span>Your CV is not stored on our servers.</span>
+      </footer>
+    </>
   );
 }
