@@ -24,6 +24,10 @@ STATIC_DIR = Path(__file__).parent / "static"
 def create_app(service: CVAnalysisService) -> FastAPI:
     app = FastAPI(title="CV Analyzer")
 
+    @app.get("/health")
+    def health() -> dict:
+        return {"status": "ok"}
+
     @app.post("/api/analyze")
     def analyze(file: UploadFile) -> dict:
         with _http_errors():
