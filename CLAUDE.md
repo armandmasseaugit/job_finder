@@ -22,3 +22,7 @@ LLM-powered CV analysis SaaS (pivot of the former `job_finder`, last legacy comm
 - Commits: [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `perf:`, `ci:`), with an optional scope: `feat(analysis): ...`.
 - Branches: `<type>/<kebab-case-description>`, using `feature/` for new features (`feat:` commits), otherwise the commit type: `feature/cv-analysis`, `fix/pdf-parsing`, `refactor/domain-ports`, `chore/update-deps`, `docs/readme`.
 - Pull requests: small and focused on a single topic. Split a change into several PRs when it grows.
+
+## Working with Claude
+
+- When a task is finished and the next request is unrelated, or the conversation has grown long, remind the user to start a new session to save tokens. `CLAUDE.md` carries the context over.
