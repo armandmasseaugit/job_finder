@@ -26,6 +26,7 @@ dev = [
     "ruff>=0.8",
     "pre-commit>=4",
     "commitizen>=4.20.1",
+    "pytest-cov>=6",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -38,7 +39,18 @@ testpaths = ["tests"]
 line-length = 88
 
 [tool.ruff.lint]
-select = ["F", "E", "W", "I", "UP", "B"]
+select = ["F", "E", "W", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# pytest relies on plain assert statements.
+"tests/**" = ["S101"]
+
+[tool.coverage.run]
+source = ["cv_analyzer"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
 
 [tool.commitizen]
 name = "cz_conventional_commits"
