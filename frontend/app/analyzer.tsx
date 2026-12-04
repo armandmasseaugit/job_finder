@@ -31,16 +31,21 @@ export default function Analyzer() {
           type="file"
           accept=".pdf,.docx,.txt"
           required
+          disabled={loading}
           onChange={(e) => {
             setFile(e.target.files?.[0] ?? null);
             setAnalysis(null);
+            setError("");
           }}
         />
         <button disabled={loading || !file}>Analyze my CV</button>
       </form>
-      <p role="status" className={error ? "error" : undefined}>
-        {error || (loading && "Analyzing… (up to a minute)")}
-      </p>
+      {error && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
+      {loading && <p role="status">Analyzing… (up to a minute)</p>}
       {analysis && (
         <>
           <section className="card">
@@ -52,16 +57,16 @@ export default function Analyzer() {
           <section className="card">
             <h2>Strengths</h2>
             <ul>
-              {analysis.strengths.map((s) => (
-                <li key={s}>{s}</li>
+              {analysis.strengths.map((s, i) => (
+                <li key={`${i}-${s}`}>{s}</li>
               ))}
             </ul>
           </section>
           <section className="card">
             <h2>Advice</h2>
             <ol>
-              {analysis.advice.map((a) => (
-                <li key={a.title}>
+              {analysis.advice.map((a, i) => (
+                <li key={`${i}-${a.title}`}>
                   <strong>{a.title}</strong>
                   <div>{a.detail}</div>
                 </li>
