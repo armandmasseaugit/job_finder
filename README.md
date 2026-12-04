@@ -14,6 +14,15 @@ uv run uvicorn cv_analyzer.main:app --reload
 
 Then open http://localhost:8000.
 
+## Docker
+
+```bash
+docker build -t cv-analyzer .
+docker run -p 8000:8000 -e ANTHROPIC_API_KEY=... cv-analyzer
+```
+
+The server listens on `$PORT` (default `8000`). CI builds the image on every pull request and pushes it to `ghcr.io/armandmasseaugit/cv-analyzer` (`latest` and `sha-<commit>`) on `main`.
+
 ## Tests
 
 ```bash
