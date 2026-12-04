@@ -7,8 +7,6 @@ from pydantic import BaseModel, ValidationError
 
 from cv_analyzer.domain.models import JobOffer, JobSearchFailedError
 
-# Web search needs a model that supports the current tool (not Haiku).
-DEFAULT_MODEL = "claude-sonnet-5-5"
 MAX_SEARCHES = 5
 # Server-side tool loops can pause; resume at most this many times.
 MAX_CONTINUATIONS = 3
@@ -82,7 +80,7 @@ def _normalize(url: str) -> str:
 
 
 class ClaudeJobSearch:
-    def __init__(self, client: anthropic.Anthropic, model: str = DEFAULT_MODEL):
+    def __init__(self, client: anthropic.Anthropic, model: str):
         self._client = client
         self._model = model
 

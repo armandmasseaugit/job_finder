@@ -55,7 +55,7 @@ def test_keeps_only_offers_found_in_search_results():
         _response(_search(FOUND + "/"), _report(FOUND, "https://invented.example.com"))
     )
 
-    offers = ClaudeJobSearch(client).search("my cv", "Lyon")
+    offers = ClaudeJobSearch(client, model="m").search("my cv", "Lyon")
 
     assert offers == (JobOffer("Dev", "Acme", "Lyon", FOUND, "Fits."),)
     content = client.calls[0]["messages"][0]["content"]
@@ -66,7 +66,7 @@ def test_resumes_paused_turn():
     paused = _response(_search(FOUND), stop_reason="pause_turn")
     client = FakeClient(paused, _response(_report(FOUND)))
 
-    offers = ClaudeJobSearch(client).search("my cv", "")
+    offers = ClaudeJobSearch(client, model="m").search("my cv", "")
 
     assert [o.url for o in offers] == [FOUND]
     assert client.calls[1]["messages"][-1] == {
@@ -93,4 +93,4 @@ def test_resumes_paused_turn():
 )
 def test_raises_job_search_failed(client):
     with pytest.raises(JobSearchFailedError):
-        ClaudeJobSearch(client).search("my cv", "")
+        ClaudeJobSearch(client, model="m").search("my cv", "")

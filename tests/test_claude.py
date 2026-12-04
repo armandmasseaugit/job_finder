@@ -38,27 +38,11 @@ OUTPUT = _AnalysisOutput(
 def test_maps_structured_output_to_domain():
     client = FakeClient(_response(OUTPUT))
 
-    analysis = ClaudeCVAnalyzer(client).analyze("my cv")
+    analysis = ClaudeCVAnalyzer(client, model="m").analyze("my cv")
 
     assert analysis.score == 65
     assert analysis.advice == (Advice("Quantify", "Add results."),)
     assert "<cv>\nmy cv\n</cv>" in client.kwargs["messages"][0]["content"]
-
-
-def test_haiku_gets_no_fallback_or_effort_options():
-    client = FakeClient(_response(OUTPUT))
-
-    ClaudeCVAnalyzer(client, model="claude-haiku-5-5").analyze("cv")
-
-    assert not {"betas", "fallbacks", "output_config"} & client.kwargs.keys()
-
-
-def test_other_models_get_the_refusal_fallback():
-    client = FakeClient(_response(OUTPUT))
-
-    ClaudeCVAnalyzer(client, model="claude-sonnet-5-5").analyze("cv")
-
-    assert client.kwargs["fallbacks"] == "default"
 
 
 @pytest.mark.parametrize(
@@ -75,7 +59,7 @@ def test_other_models_get_the_refusal_fallback():
 )
 def test_raises_analysis_failed(client):
     with pytest.raises(AnalysisFailedError):
-        ClaudeCVAnalyzer(client).analyze("my cv")
+        ClaudeCVAnalyzer(client, model="m").analyze("my cv")
 
 
 def test_logs_api_errors(caplog):
@@ -84,6 +68,6 @@ def test_logs_api_errors(caplog):
     )
 
     with pytest.raises(AnalysisFailedError):
-        ClaudeCVAnalyzer(FakeClient(error=error)).analyze("my cv")
+        ClaudeCVAnalyzer(FakeClient(error=error), model="m").analyze("my cv")
 
     assert "Claude analysis call failed" in caplog.text

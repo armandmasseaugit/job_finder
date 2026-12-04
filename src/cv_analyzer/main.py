@@ -8,17 +8,15 @@ import os
 import anthropic
 
 from cv_analyzer.adapters.api import create_app
-from cv_analyzer.adapters.claude import DEFAULT_MODEL as DEFAULT_ANALYSIS_MODEL
 from cv_analyzer.adapters.claude import ClaudeCVAnalyzer
-from cv_analyzer.adapters.claude_jobs import DEFAULT_MODEL as DEFAULT_JOBS_MODEL
 from cv_analyzer.adapters.claude_jobs import ClaudeJobSearch
 from cv_analyzer.adapters.extraction import FileTextExtractor
 from cv_analyzer.adapters.quota import DailyQuota
 from cv_analyzer.domain.service import CVAnalysisService
 
 client = anthropic.Anthropic()
-analysis_model = os.environ.get("ANALYSIS_MODEL", DEFAULT_ANALYSIS_MODEL)
-jobs_model = os.environ.get("JOBS_MODEL", DEFAULT_JOBS_MODEL)
+analysis_model = os.environ["ANALYSIS_MODEL"]
+jobs_model = os.environ["JOBS_MODEL"]
 service = CVAnalysisService(
     FileTextExtractor(),
     ClaudeCVAnalyzer(client, model=analysis_model),
