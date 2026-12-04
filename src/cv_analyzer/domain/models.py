@@ -1,4 +1,4 @@
-"""Entités et erreurs du domaine. Aucune dépendance externe."""
+"""Domain entities and errors. No external dependencies."""
 
 from dataclasses import dataclass
 
@@ -22,7 +22,7 @@ class Analysis:
 
 
 class CVError(Exception):
-    """Le CV fourni ne peut pas être analysé (erreur de l'utilisateur)."""
+    """The provided CV cannot be analyzed (user error)."""
 
 
 class UnsupportedFormatError(CVError):
@@ -34,4 +34,4 @@ class UnreadableCVError(CVError):
 
 
 class AnalysisFailedError(Exception):
-    """L'analyseur n'a pas pu produire d'analyse (erreur du système)."""
+    """The analyzer could not produce an analysis (system error)."""

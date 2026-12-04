@@ -1,4 +1,4 @@
-"""API HTTP (FastAPI) et front statique."""
+"""HTTP API (FastAPI) and static front end."""
 
 from dataclasses import asdict
 from pathlib import Path
@@ -24,7 +24,7 @@ def create_app(service: CVAnalysisService) -> FastAPI:
     def analyze(file: UploadFile) -> dict:
         content = file.file.read(MAX_UPLOAD_BYTES + 1)
         if len(content) > MAX_UPLOAD_BYTES:
-            raise HTTPException(413, "Fichier trop volumineux (5 Mo maximum).")
+            raise HTTPException(413, "File too large (5 MB maximum).")
         try:
             analysis = service.analyze(content, file.filename or "")
         except UnsupportedFormatError as e:

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "cv-analyzer"
 version = "0.1.0"
-description = "Analyse de CV par LLM"
+description = "LLM-powered CV analysis"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.12"

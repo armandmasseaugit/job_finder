@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Analyse de CV</title>
+  <title>CV Analyzer</title>
   <style>
     :root { color-scheme: light dark; --accent: #4f46e5; --muted: #6b7280; --card: rgba(127,127,127,.08); }
     * { box-sizing: border-box; }
@@ -24,12 +24,12 @@
   </style>
 </head>
 <body>
-  <h1>Analyse de CV</h1>
-  <p class="lead">Dépose ton CV (PDF, DOCX ou TXT) et reçois une note et des conseils concrets.</p>
+  <h1>CV Analyzer</h1>
+  <p class="lead">Upload your CV (PDF, DOCX or TXT) and get a score and concrete advice.</p>
 
   <form id="form">
     <input type="file" id="file" accept=".pdf,.docx,.txt" required>
-    <button id="submit">Analyser mon CV</button>
+    <button id="submit">Analyze my CV</button>
   </form>
   <p id="status" role="status"></p>
   <div id="result"></div>
@@ -69,7 +69,7 @@
         advice.append(item);
       });
 
-      result.replaceChildren(scoreCard, section("Points forts", strengths), section("Conseils", advice));
+      result.replaceChildren(scoreCard, section("Strengths", strengths), section("Advice", advice));
     }
 
     form.addEventListener("submit", async (event) => {
@@ -79,7 +79,7 @@
 
       button.disabled = true;
       status.className = "";
-      status.textContent = "Analyse en cours… (jusqu'à une minute)";
+      status.textContent = "Analyzing… (up to a minute)";
       result.replaceChildren();
 
       try {
@@ -87,7 +87,7 @@
         body.append("file", file);
         const response = await fetch("/api/analyze", { method: "POST", body });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.detail || "Une erreur est survenue.");
+        if (!response.ok) throw new Error(data.detail || "Something went wrong.");
         status.textContent = "";
         render(data);
       } catch (error) {

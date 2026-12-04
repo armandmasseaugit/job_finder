@@ -1,9 +1,9 @@
-"""Cas d'usage : analyser un CV."""
+"""Use case: analyze a CV."""
 
 from cv_analyzer.domain.models import Analysis, UnreadableCVError
 from cv_analyzer.domain.ports import CVAnalyzer, TextExtractor
 
-# En dessous, c'est un PDF scanné (image) ou un fichier quasi vide.
+# Below this, the file is a scanned (image) PDF or nearly empty.
 MIN_CV_LENGTH = 200
 
 
@@ -16,7 +16,7 @@ class CVAnalysisService:
         text = self._extractor.extract(content, filename).strip()
         if len(text) < MIN_CV_LENGTH:
             raise UnreadableCVError(
-                "Pas assez de texte lisible dans ce fichier. "
-                "S'il s'agit d'un scan, exporte ton CV en PDF texte."
+                "Not enough readable text in this file. "
+                "If it is a scan, export your CV as a text-based PDF."
             )
         return self._analyzer.analyze(text)

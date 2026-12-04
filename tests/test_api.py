@@ -17,14 +17,14 @@ def test_returns_analysis(client):
 
     assert response.status_code == 200
     assert response.json()["score"] == 72
-    assert response.json()["advice"][0]["title"] == "Ajouter un résumé"
+    assert response.json()["advice"][0]["title"] == "Add a summary"
 
 
 @pytest.mark.parametrize(
     ("filename", "content", "status"),
     [
         ("cv.odt", CV_TEXT.encode(), 415),
-        ("cv.txt", b"court", 422),
+        ("cv.txt", b"short", 422),
         ("cv.txt", b"x" * (api.MAX_UPLOAD_BYTES + 1), 413),
     ],
 )
@@ -39,4 +39,4 @@ def test_serves_frontend(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert "Analyse de CV" in response.text
+    assert "CV Analyzer" in response.text

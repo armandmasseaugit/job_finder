@@ -9,7 +9,7 @@ from cv_analyzer.domain.models import Advice, AnalysisFailedError
 
 
 class FakeClient:
-    """Imite client.beta.messages.parse()."""
+    """Mimics client.beta.messages.parse()."""
 
     def __init__(self, response=None, error=None):
         self.kwargs = None
@@ -29,20 +29,20 @@ def _response(output, stop_reason="end_turn"):
 
 OUTPUT = _AnalysisOutput(
     score=65,
-    verdict="Correct.",
-    strengths=["Clair"],
-    advice=[_AdviceOutput(title="Chiffrer", detail="Ajoute des résultats.")],
+    verdict="Decent.",
+    strengths=["Clear"],
+    advice=[_AdviceOutput(title="Quantify", detail="Add results.")],
 )
 
 
 def test_maps_structured_output_to_domain():
     client = FakeClient(_response(OUTPUT))
 
-    analysis = ClaudeCVAnalyzer(client).analyze("mon cv")
+    analysis = ClaudeCVAnalyzer(client).analyze("my cv")
 
     assert analysis.score == 65
-    assert analysis.advice == (Advice("Chiffrer", "Ajoute des résultats."),)
-    assert "<cv>\nmon cv\n</cv>" in client.kwargs["messages"][0]["content"]
+    assert analysis.advice == (Advice("Quantify", "Add results."),)
+    assert "<cv>\nmy cv\n</cv>" in client.kwargs["messages"][0]["content"]
 
 
 @pytest.mark.parametrize(
@@ -59,4 +59,4 @@ def test_maps_structured_output_to_domain():
 )
 def test_raises_analysis_failed(client):
     with pytest.raises(AnalysisFailedError):
-        ClaudeCVAnalyzer(client).analyze("mon cv")
+        ClaudeCVAnalyzer(client).analyze("my cv")

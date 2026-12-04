@@ -1,6 +1,6 @@
-"""Point d'assemblage : branche les adaptateurs sur le domaine.
+"""Composition root: wires the adapters into the domain.
 
-Lancer : uvicorn cv_analyzer.main:app
+Run: uvicorn cv_analyzer.main:app
 """
 
 import os

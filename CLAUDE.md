@@ -1,22 +1,23 @@
 # CLAUDE.md
 
-## Projet
+## Project
 
-SaaS d'analyse de CV propulsé par des LLM (pivot de l'ancien `job_finder`, tagué `v1`).
+LLM-powered CV analysis SaaS (pivot of the former `job_finder`, last legacy commit `2f163b7`).
 
-- Parsing du CV : existe déjà, à réutiliser.
-- Analyse gratuite : verdict + conseils sur le CV.
-- Offre payante (plus tard, mais l'architecture doit la permettre) : relectures supplémentaires, conseils avancés.
-- Plus tard : agent qui cherche des offres via recherche web.
-- Abandonné : le pipeline de scraping Kedro (reste disponible au tag `v1`).
+- CV parsing: reuse the existing extraction.
+- Free analysis: score, verdict and advice on the CV.
+- Paid tier (later, but the architecture must allow it): extra reviews, advanced advice.
+- Later: an agent that searches job offers through web search.
+- Dropped: the Kedro scraping pipeline.
 
-## Principes de code
+## Code principles
 
-- **Moins de code, mais robuste.** Préférer peu de code bien fait à beaucoup de code fragile. Pas d'abstraction spéculative.
-- **Architecture hexagonale.** Le domaine (entités, règles, ports) ne dépend de rien d'externe : ni framework, ni SDK LLM, ni base de données, ni HTTP. Les adaptateurs (API, LLM, stockage, parsing de fichiers) implémentent les ports et dépendent du domaine, jamais l'inverse.
+- **Everything in English.** Code, identifiers, comments, docstrings, error messages, UI text, prompts, tests, docs and commit messages are always in English. Never write French in the repository.
+- **Less code, but robust.** Prefer a small amount of well-built code over a lot of fragile code. No speculative abstractions.
+- **Hexagonal architecture.** The domain (entities, rules, ports) depends on nothing external: no framework, LLM SDK, database or HTTP. Adapters (API, LLM, storage, file parsing) implement the ports and depend on the domain, never the other way around.
 
-## Conventions git
+## Git conventions
 
-- Commits : [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `perf:`, `ci:`), avec un scope optionnel : `feat(analysis): ...`.
-- Branches : `<type>/<description-en-kebab-case>`, avec `feature/` pour les nouveautés (commits `feat:`), sinon le type du commit : `feature/cv-analysis`, `fix/pdf-parsing`, `refactor/domain-ports`, `chore/update-deps`, `docs/readme`.
-- Pull requests : petites et centrées sur un seul sujet. Si un changement grossit, le découper en plusieurs PR.
+- Commits: [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `perf:`, `ci:`), with an optional scope: `feat(analysis): ...`.
+- Branches: `<type>/<kebab-case-description>`, using `feature/` for new features (`feat:` commits), otherwise the commit type: `feature/cv-analysis`, `fix/pdf-parsing`, `refactor/domain-ports`, `chore/update-deps`, `docs/readme`.
+- Pull requests: small and focused on a single topic. Split a change into several PRs when it grows.

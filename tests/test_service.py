@@ -19,7 +19,7 @@ def test_rejects_cv_without_enough_text(analyzer):
     service = CVAnalysisService(FileTextExtractor(), analyzer)
 
     with pytest.raises(UnreadableCVError):
-        service.analyze(b"   trop court   ", "cv.txt")
+        service.analyze(b"   too short   ", "cv.txt")
     assert analyzer.received is None
 
 

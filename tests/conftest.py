@@ -3,18 +3,18 @@ import pytest
 from cv_analyzer.domain.models import Advice, Analysis
 
 CV_TEXT = (
-    "Jeanne Dupont - Développeuse Python\n"
-    "Expérience : 5 ans chez Acme, migration d'une API vers FastAPI, "
-    "réduction de 40 % du temps de réponse. Encadrement de 3 développeurs.\n"
-    "Compétences : Python, FastAPI, PostgreSQL, Docker, AWS.\n"
-    "Formation : Master informatique, Université de Lyon."
+    "Jane Doe - Python Developer\n"
+    "Experience: 5 years at Acme, migrated an API to FastAPI, "
+    "cut response time by 40%. Managed a team of 3 developers.\n"
+    "Skills: Python, FastAPI, PostgreSQL, Docker, AWS.\n"
+    "Education: MSc in Computer Science, University of Lyon."
 )
 
 ANALYSIS = Analysis(
     score=72,
-    verdict="CV solide mais peu mis en valeur.",
-    strengths=("Résultats chiffrés",),
-    advice=(Advice("Ajouter un résumé", "Trois lignes en tête du CV."),),
+    verdict="Solid CV, but undersold.",
+    strengths=("Quantified results",),
+    advice=(Advice("Add a summary", "Three lines at the top of the CV."),),
 )
 
 

@@ -10,20 +10,20 @@ extractor = FileTextExtractor()
 
 
 def test_reads_utf8_and_cp1252_text():
-    assert extractor.extract("Expérience".encode(), "cv.txt") == "Expérience"
-    assert extractor.extract("Expérience".encode("cp1252"), "CV.TXT") == "Expérience"
+    assert extractor.extract("Résumé".encode(), "cv.txt") == "Résumé"
+    assert extractor.extract("Résumé".encode("cp1252"), "CV.TXT") == "Résumé"
 
 
 def test_reads_docx_paragraphs_and_tables():
     doc = Document()
-    doc.add_paragraph("Jeanne Dupont")
+    doc.add_paragraph("Jane Doe")
     doc.add_table(rows=1, cols=1).cell(0, 0).text = "Python"
     buffer = io.BytesIO()
     doc.save(buffer)
 
     text = extractor.extract(buffer.getvalue(), "cv.docx")
 
-    assert "Jeanne Dupont" in text
+    assert "Jane Doe" in text
     assert "Python" in text
 
 
@@ -34,4 +34,4 @@ def test_rejects_unsupported_format():
 
 def test_rejects_corrupted_pdf():
     with pytest.raises(UnreadableCVError):
-        extractor.extract(b"pas un pdf", "cv.pdf")
+        extractor.extract(b"not a pdf", "cv.pdf")
