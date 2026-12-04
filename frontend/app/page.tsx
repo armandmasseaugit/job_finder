@@ -1,5 +1,18 @@
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 import Analyzer from "./analyzer";
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "CV Analyzer",
+  url: SITE_URL,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description:
+    "Upload your CV and get a score out of 100, an honest verdict and the changes that matter most.",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
 
 const STEPS = [
   {
@@ -19,6 +32,10 @@ const STEPS = [
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+      />
       <header className="masthead">
         <Link href="/" className="wordmark" aria-label="CV Analyzer, home">
           CV<span className="wordmark-mark">/</span>Analyzer
