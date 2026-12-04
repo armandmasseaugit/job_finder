@@ -30,6 +30,10 @@ uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
 
+## CI
+
+On every pull request: `ruff format` (commits the fix to the branch if needed), `ruff check` (non-blocking), `pytest`, Conventional Commits check with Commitizen (`uv run cz check --rev-range origin/main..HEAD` locally) and Docker build. On `main`: the image is pushed to GHCR.
+
 ## Architecture (hexagonal)
 
 ```

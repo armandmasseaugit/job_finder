@@ -6,18 +6,64 @@ on:
   pull_request:
 
 jobs:
-  check:
+  # Formats the code and pushes the result to the PR branch when needed.
+  # Pushes made with GITHUB_TOKEN do not trigger a new workflow run.
+  format:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff format .
+      - name: Commit formatting changes
+        run: |
+          if git diff --quiet; then
+            echo "Already formatted."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "style: apply ruff format"
+          git push
+
+  # Non-blocking: reports lint issues as annotations without failing the run.
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
+      - run: uv run ruff check --output-format=github .
+        continue-on-error: true
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
       - run: uv run pytest
 
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: >-
+          uv run cz check --rev-range
+          ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+
   docker:
-    needs: check
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -20,7 +20,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.8", "pre-commit>=4"]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+    "ruff>=0.8",
+    "pre-commit>=4",
+    "commitizen>=4.20.1",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cv_analyzer"]
@@ -33,3 +39,6 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["F", "E", "W", "I", "UP", "B"]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
