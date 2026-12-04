@@ -133,3 +133,16 @@ def test_cors_is_off_by_default(client):
     )
 
     assert "access-control-allow-origin" not in response.headers
+
+
+def test_returns_usage_of_the_caller(client):
+    headers = {"X-Forwarded-For": "203.0.113.7"}
+    client.post(
+        "/api/analyze", files={"file": ("cv.txt", CV_TEXT.encode())}, headers=headers
+    )
+
+    assert client.get("/api/usage", headers=headers).json() == {
+        "limit": 3,
+        "remaining": 2,
+    }
+    assert client.get("/api/usage").json() == {"limit": 3, "remaining": 3}

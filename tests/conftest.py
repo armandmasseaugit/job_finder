@@ -1,7 +1,7 @@
 import pytest
 
 from cv_analyzer.adapters.extraction import FileTextExtractor
-from cv_analyzer.domain.models import Advice, Analysis, JobOffer
+from cv_analyzer.domain.models import Advice, Analysis, JobOffer, Usage
 from cv_analyzer.domain.service import CVAnalysisService
 
 CV_TEXT = (
@@ -66,6 +66,9 @@ class FakeQuota:
         if self.error:
             raise self.error
         self.consumed.append(user_id)
+
+    def usage(self, user_id: str) -> Usage:
+        return Usage(limit=3, remaining=3 - self.consumed.count(user_id))
 
 
 @pytest.fixture

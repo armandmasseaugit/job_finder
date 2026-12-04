@@ -42,6 +42,10 @@ def create_app(
     def health() -> dict:
         return {"status": "ok"}
 
+    @app.get("/api/usage")
+    def usage(request: Request) -> dict:
+        return asdict(service.usage(client_ip(request)))
+
     @app.post("/api/analyze")
     def analyze(request: Request, file: UploadFile) -> dict:
         with _http_errors():

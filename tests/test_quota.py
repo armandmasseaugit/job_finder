@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from cv_analyzer.adapters.quota import DailyQuota
-from cv_analyzer.domain.models import QuotaExceededError
+from cv_analyzer.domain.models import QuotaExceededError, Usage
 
 
 class Clock:
@@ -41,3 +41,24 @@ def test_resets_every_day():
     clock.day = date(2026, 1, 2)
 
     quota.consume("a")
+
+
+def test_reports_usage_without_consuming():
+    quota = DailyQuota(per_user=2, total=100)
+    assert quota.usage("a") == Usage(limit=2, remaining=2)
+
+    quota.consume("a")
+    quota.consume("a")
+
+    assert quota.usage("a") == Usage(limit=2, remaining=0)
+    assert quota.usage("b") == Usage(limit=2, remaining=2)
+
+
+def test_usage_resets_every_day():
+    clock = Clock()
+    quota = DailyQuota(per_user=1, total=1, today=clock)
+    quota.consume("a")
+
+    clock.day = date(2026, 1, 2)
+
+    assert quota.usage("a") == Usage(limit=1, remaining=1)

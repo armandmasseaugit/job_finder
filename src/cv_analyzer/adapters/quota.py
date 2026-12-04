@@ -9,7 +9,7 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime
 from threading import Lock
 
-from cv_analyzer.domain.models import QuotaExceededError
+from cv_analyzer.domain.models import QuotaExceededError, Usage
 
 
 def _today() -> date:
@@ -29,8 +29,7 @@ class DailyQuota:
 
     def consume(self, user_id: str) -> None:
         with self._lock:
-            if (day := self._today()) != self._day:
-                self._day, self._counts = day, Counter()
+            self._reset_if_new_day()
             if self._counts.total() >= self._total:
                 raise QuotaExceededError(
                     "The service is very busy today. Please come back tomorrow."
@@ -41,3 +40,13 @@ class DailyQuota:
                     "Please come back tomorrow."
                 )
             self._counts[user_id] += 1
+
+    def usage(self, user_id: str) -> Usage:
+        with self._lock:
+            self._reset_if_new_day()
+            used = self._counts[user_id]
+        return Usage(limit=self._per_user, remaining=max(self._per_user - used, 0))
+
+    def _reset_if_new_day(self) -> None:
+        if (day := self._today()) != self._day:
+            self._day, self._counts = day, Counter()

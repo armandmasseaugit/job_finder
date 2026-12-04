@@ -80,3 +80,12 @@ main {
   font-size: 1rem;
   color: #6b7280;
 }
+.usage {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.limit p {
+  margin: 0;
+}
