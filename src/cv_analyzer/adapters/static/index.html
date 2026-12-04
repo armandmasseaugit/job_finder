@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Analyzer</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #4f46e5; --muted: #6b7280; --card: rgba(127,127,127,.08); }
+    * { box-sizing: border-box; }
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px 16px; max-width: 640px; margin-inline: auto; }
+    h1 { font-size: 1.6rem; margin: 0 0 4px; }
+    p.lead { color: var(--muted); margin: 0 0 24px; }
+    form { display: grid; gap: 12px; }
+    input[type=file] { padding: 16px; border: 2px dashed var(--muted); border-radius: 12px; width: 100%; }
+    button { padding: 14px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-size: 1rem; font-weight: 600; }
+    button:disabled { opacity: .6; }
+    .error { color: #dc2626; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-top: 16px; }
+    .score { font-size: 2.5rem; font-weight: 700; }
+    .score small { font-size: 1rem; color: var(--muted); }
+    h2 { font-size: 1.1rem; margin: 0 0 8px; }
+    ul, ol { margin: 0; padding-left: 20px; }
+    li + li { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>CV Analyzer</h1>
+  <p class="lead">Upload your CV (PDF, DOCX or TXT) and get a score and concrete advice.</p>
+
+  <form id="form">
+    <input type="file" id="file" accept=".pdf,.docx,.txt" required>
+    <button id="submit">Analyze my CV</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="result"></div>
+
+  <script>
+    const form = document.getElementById("form");
+    const button = document.getElementById("submit");
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function section(title, list) {
+      const card = el("div", undefined, "card");
+      card.append(el("h2", title), list);
+      return card;
+    }
+
+    function render(analysis) {
+      const scoreCard = el("div", undefined, "card");
+      const score = el("div", String(analysis.score), "score");
+      score.append(el("small", " / 100"));
+      scoreCard.append(score, el("p", analysis.verdict));
+
+      const strengths = el("ul");
+      analysis.strengths.forEach(s => strengths.append(el("li", s)));
+
+      const advice = el("ol");
+      analysis.advice.forEach(a => {
+        const item = el("li");
+        item.append(el("strong", a.title), el("div", a.detail));
+        advice.append(item);
+      });
+
+      result.replaceChildren(scoreCard, section("Strengths", strengths), section("Advice", advice));
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const file = document.getElementById("file").files[0];
+      if (!file) return;
+
+      button.disabled = true;
+      status.className = "";
+      status.textContent = "Analyzing… (up to a minute)";
+      result.replaceChildren();
+
+      try {
+        const body = new FormData();
+        body.append("file", file);
+        const response = await fetch("/api/analyze", { method: "POST", body });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.detail || "Something went wrong.");
+        status.textContent = "";
+        render(data);
+      } catch (error) {
+        status.className = "error";
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+"""Domain entities and errors. No external dependencies."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Advice:
+    title: str
+    detail: str
+
+
+@dataclass(frozen=True)
+class Analysis:
+    score: int
+    verdict: str
+    strengths: tuple[str, ...]
+    advice: tuple[Advice, ...]
+
+    def __post_init__(self) -> None:
+        if not 0 <= self.score <= 100:
+            raise ValueError(f"score must be between 0 and 100, got {self.score}")
+
+
+class CVError(Exception):
+    """The provided CV cannot be analyzed (user error)."""
+
+
+class UnsupportedFormatError(CVError):
+    pass
+
+
+class UnreadableCVError(CVError):
+    pass
+
+
+class AnalysisFailedError(Exception):
+    """The analyzer could not produce an analysis (system error)."""

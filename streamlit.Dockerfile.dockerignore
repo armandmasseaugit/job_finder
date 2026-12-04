@@ -1,7 +1,0 @@
-*
-
-!web_app/
-!web_app/frontend/
-!web_app/frontend/**
-
-web_app/backend/
