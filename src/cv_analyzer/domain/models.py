@@ -46,6 +46,10 @@ class UnreadableCVError(CVError):
     pass
 
 
+class QuotaExceededError(Exception):
+    """The user, or the service as a whole, has used up its quota."""
+
+
 class AnalysisFailedError(Exception):
     """The analyzer could not produce an analysis (system error)."""
 

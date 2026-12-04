@@ -6,12 +6,13 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import FastAPI, Form, HTTPException, UploadFile
+from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.staticfiles import StaticFiles
 
 from cv_analyzer.domain.models import (
     AnalysisFailedError,
     JobSearchFailedError,
+    QuotaExceededError,
     UnreadableCVError,
     UnsupportedFormatError,
 )
@@ -29,20 +30,39 @@ def create_app(service: CVAnalysisService) -> FastAPI:
         return {"status": "ok"}
 
     @app.post("/api/analyze")
-    def analyze(file: UploadFile) -> dict:
+    def analyze(request: Request, file: UploadFile) -> dict:
         with _http_errors():
-            return asdict(service.analyze(_read(file), file.filename or ""))
+            analysis = service.analyze(
+                _read(file), file.filename or "", client_ip(request)
+            )
+        return asdict(analysis)
 
     @app.post("/api/jobs")
     def find_jobs(
-        file: UploadFile, location: Annotated[str, Form(max_length=100)] = ""
+        request: Request,
+        file: UploadFile,
+        location: Annotated[str, Form(max_length=100)] = "",
     ) -> dict:
         with _http_errors():
-            offers = service.find_jobs(_read(file), file.filename or "", location)
+            offers = service.find_jobs(
+                _read(file), file.filename or "", client_ip(request), location
+            )
         return {"offers": [asdict(o) for o in offers]}
 
     app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
     return app
+
+
+def client_ip(request: Request) -> str:
+    """The visitor's IP behind a reverse proxy such as Render's.
+
+    The proxy appends the address it received the request from to
+    X-Forwarded-For, so the last entry is the only one a client cannot forge.
+    """
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if last := forwarded.rsplit(",", 1)[-1].strip():
+        return last
+    return request.client.host if request.client else "unknown"
 
 
 def _read(file: UploadFile) -> bytes:
@@ -60,5 +80,7 @@ def _http_errors() -> Iterator[None]:
         raise HTTPException(415, str(e)) from e
     except UnreadableCVError as e:
         raise HTTPException(422, str(e)) from e
+    except QuotaExceededError as e:
+        raise HTTPException(429, str(e)) from e
     except (AnalysisFailedError, JobSearchFailedError) as e:
         raise HTTPException(502, str(e)) from e

@@ -27,3 +27,9 @@ class JobSearch(Protocol):
         Raise JobSearchFailedError.
         """
         ...
+
+
+class UsageQuota(Protocol):
+    def consume(self, user_id: str) -> None:
+        """Use one unit of `user_id`'s quota. Raise QuotaExceededError."""
+        ...

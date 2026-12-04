@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from cv_analyzer.adapters import api
+from cv_analyzer.domain.models import QuotaExceededError
 from tests.conftest import CV_TEXT
 
 
@@ -51,6 +52,35 @@ def test_serves_frontend(client):
 
     assert response.status_code == 200
     assert "CV Analyzer" in response.text
+
+
+@pytest.mark.parametrize("endpoint", ["/api/analyze", "/api/jobs"])
+def test_returns_429_when_quota_exceeded(client, quota, endpoint):
+    quota.error = QuotaExceededError("Daily limit reached.")
+
+    response = client.post(endpoint, files={"file": ("cv.txt", CV_TEXT.encode())})
+
+    assert response.status_code == 429
+    assert response.json()["detail"] == "Daily limit reached."
+
+
+@pytest.mark.parametrize(
+    ("forwarded", "expected"),
+    [
+        (None, "testclient"),
+        ("203.0.113.7", "203.0.113.7"),
+        # The client can forge the first entries, not the one the proxy appended.
+        ("1.2.3.4, 203.0.113.7", "203.0.113.7"),
+    ],
+)
+def test_uses_client_ip_as_user_id(client, quota, forwarded, expected):
+    headers = {"X-Forwarded-For": forwarded} if forwarded else {}
+
+    client.post(
+        "/api/analyze", files={"file": ("cv.txt", CV_TEXT.encode())}, headers=headers
+    )
+
+    assert quota.consumed == [expected]
 
 
 def test_health(client):

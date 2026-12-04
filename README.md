@@ -16,6 +16,8 @@ Then open http://localhost:8000.
 
 API: `GET /health` (no LLM call), `POST /api/analyze` (multipart `file`) and `POST /api/jobs` (multipart `file`, optional `location`). Job search only returns offers whose link appeared in the web search results, to filter out invented URLs.
 
+Usage limits (each request calls Claude): `DAILY_LIMIT_PER_USER` requests per visitor IP per day (default `10`, analyses and job searches together) and `DAILY_LIMIT_TOTAL` for the whole service (default `300`). Over the limit the API answers `429`. Counters live in memory: they reset at midnight UTC and on restart, which is fine for a single instance.
+
 ## Docker
 
 ```bash
@@ -51,12 +53,13 @@ On every pull request: `ruff format` (commits the fix to the branch if needed), 
 src/cv_analyzer/
   domain/            # business core, no external dependencies
     models.py        # Analysis, Advice, JobOffer, errors
-    ports.py         # TextExtractor, CVAnalyzer, JobSearch (interfaces)
+    ports.py         # TextExtractor, CVAnalyzer, JobSearch, UsageQuota (interfaces)
     service.py       # use cases: analyze a CV, find matching jobs
   adapters/          # technical implementations of the ports
     extraction.py    # PDF / DOCX / TXT -> text
     claude.py        # analysis with Claude (structured JSON output)
     claude_jobs.py   # job search with Claude + web search
+    quota.py         # in-memory daily usage limits
     api.py           # FastAPI API + static front end
     static/          # front end (single page)
   main.py            # wires adapters into the domain
