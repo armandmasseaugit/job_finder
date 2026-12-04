@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from cv_analyzer.domain.models import Analysis, JobOffer
+from cv_analyzer.domain.models import Analysis, JobOffer, Usage
 
 
 class TextExtractor(Protocol):
@@ -32,4 +32,8 @@ class JobSearch(Protocol):
 class UsageQuota(Protocol):
     def consume(self, user_id: str) -> None:
         """Use one unit of `user_id`'s quota. Raise QuotaExceededError."""
+        ...
+
+    def usage(self, user_id: str) -> Usage:
+        """Return `user_id`'s allowance for today, without using any."""
         ...

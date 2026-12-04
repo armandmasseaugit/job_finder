@@ -46,6 +46,14 @@ class UnreadableCVError(CVError):
     pass
 
 
+@dataclass(frozen=True)
+class Usage:
+    """A user's daily allowance: how many requests are allowed and left."""
+
+    limit: int
+    remaining: int
+
+
 class QuotaExceededError(Exception):
     """The user, or the service as a whole, has used up its quota."""
 

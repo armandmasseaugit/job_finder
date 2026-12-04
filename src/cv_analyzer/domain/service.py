@@ -1,6 +1,6 @@
 """Use cases: analyze a CV, find job offers matching it."""
 
-from cv_analyzer.domain.models import Analysis, JobOffer, UnreadableCVError
+from cv_analyzer.domain.models import Analysis, JobOffer, UnreadableCVError, Usage
 from cv_analyzer.domain.ports import CVAnalyzer, JobSearch, TextExtractor, UsageQuota
 
 # Below this, the file is a scanned (image) PDF or nearly empty.
@@ -34,6 +34,9 @@ class CVAnalysisService:
         text = self._read(content, filename)
         self._quota.consume(user_id)
         return self._job_search.search(text, location.strip())
+
+    def usage(self, user_id: str) -> Usage:
+        return self._quota.usage(user_id)
 
     def _read(self, content: bytes, filename: str) -> str:
         """Validate the CV before any quota is used: a bad file costs nothing."""

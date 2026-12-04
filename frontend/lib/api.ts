@@ -12,6 +12,18 @@ export type Analysis = {
   advice: Advice[];
 };
 
+export type Usage = { limit: number; remaining: number };
+
+/** The caller's free allowance for today, or null if the server is unreachable. */
+export async function getUsage(): Promise<Usage | null> {
+  try {
+    const response = await fetch(`${API_URL}/api/usage`, { cache: "no-store" });
+    return response.ok ? ((await response.json()) as Usage) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function analyzeCv(file: File): Promise<Analysis> {
   const body = new FormData();
   body.append("file", file);
