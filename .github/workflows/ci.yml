@@ -35,9 +35,7 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ghcr.io/${{ github.repository_owner }}/cv-analyzer
-          tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=sha
+          tags: type=sha,prefix=,suffix=-${{ github.run_number }}
       - uses: docker/build-push-action@v6
         with:
           context: .
