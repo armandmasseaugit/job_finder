@@ -8,6 +8,7 @@ LLM-powered CV analysis SaaS (pivot of the former `job_finder`, last legacy comm
 - Free analysis: score, verdict and advice on the CV.
 - Paid tier (later, but the architecture must allow it): extra reviews, advanced advice.
 - Later: an agent that searches job offers through web search.
+- Later: localized sites per market (e.g. France, Switzerland, UK), front and back. For now the UI is English only.
 - Dropped: the Kedro scraping pipeline.
 
 ## Code principles
