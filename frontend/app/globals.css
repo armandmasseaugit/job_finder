@@ -17,3 +17,16 @@ main {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+
+.lead { color: #6b7280; }
+.form { display: grid; gap: 12px; }
+.form input { padding: 16px; border: 2px dashed #6b7280; border-radius: 12px; width: 100%; }
+.form button { padding: 14px; border: 0; border-radius: 12px; background: #4f46e5; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.form button:disabled { opacity: 0.6; cursor: default; }
+.error { color: #dc2626; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-top: 16px; }
+.card h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.card ul, .card ol { margin: 0; padding-left: 20px; }
+.card li + li { margin-top: 10px; }
+.score { font-size: 2.5rem; font-weight: 700; }
+.score small { font-size: 1rem; color: #6b7280; }
