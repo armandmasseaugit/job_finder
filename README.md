@@ -32,7 +32,16 @@ uv run ruff check . && uv run ruff format --check .
 
 ## CI
 
-On every pull request: `ruff format` (commits the fix to the branch if needed), `ruff check` (non-blocking), `pytest`, Conventional Commits check with Commitizen (`uv run cz check --rev-range origin/main..HEAD` locally) and Docker build. On `main`: the image is pushed to GHCR.
+On every pull request: `ruff format` (commits the fix to the branch if needed), `ruff check` (non-blocking), `pytest`, Conventional Commits check with Commitizen (`uv run cz check --rev-range origin/main..HEAD` locally) and Docker build. On `main`: the image is pushed to GHCR, then deployed to Render.
+
+## Deploy (Render)
+
+`main` deploys automatically: CI pushes the image, then calls the Render deploy hook with that exact tag (`imgURL` parameter). One-time setup:
+
+1. Make the GHCR package `cv-analyzer` public (GitHub > Packages > Package settings), or add GHCR credentials in Render.
+2. Create a Render **Web Service** from an existing image: `ghcr.io/armandmasseaugit/cv-analyzer:<tag>`.
+3. In the service environment, set `ANTHROPIC_API_KEY` (and optionally `CLAUDE_MODEL`). Render sets `$PORT`, which the container listens on.
+4. Copy the service's deploy hook URL (Settings > Deploy Hook) into the repository secret `RENDER_DEPLOY_HOOK_URL`.
 
 ## Architecture (hexagonal)
 
