@@ -44,7 +44,7 @@ On every pull request: `ruff format` (commits the fix to the branch if needed), 
 
 1. Make the GHCR package `cv-analyzer` public (GitHub > Packages > Package settings), or add GHCR credentials in Render.
 2. Create a Render **Web Service** from an existing image: `ghcr.io/armandmasseaugit/cv-analyzer:<tag>`.
-3. In the service environment, set `ANTHROPIC_API_KEY` (and optionally `CLAUDE_MODEL`). Render sets `$PORT`, which the container listens on. Set the health check path to `/health`.
+3. In the service environment, set `ANTHROPIC_API_KEY` (and optionally `CLAUDE_MODEL`, and `ALLOWED_ORIGINS`: comma-separated origins of a separate front end allowed to call the API). Render sets `$PORT`, which the container listens on. Set the health check path to `/health`.
 4. Copy the service's deploy hook URL (Settings > Deploy Hook) into the repository secret `RENDER_DEPLOY_HOOK_URL`.
 
 ## Architecture (hexagonal)

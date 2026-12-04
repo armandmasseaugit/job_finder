@@ -1,12 +1,13 @@
 """HTTP API (FastAPI) and static front end."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from cv_analyzer.domain.models import (
@@ -22,8 +23,19 @@ MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 STATIC_DIR = Path(__file__).parent / "static"
 
 
-def create_app(service: CVAnalysisService) -> FastAPI:
+def create_app(
+    service: CVAnalysisService, allowed_origins: Sequence[str] = ()
+) -> FastAPI:
+    """Build the app. `allowed_origins` lists the front ends that may call the
+    API from a browser (CORS); empty means same-origin only."""
     app = FastAPI(title="CV Analyzer")
+    if allowed_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(allowed_origins),
+            allow_methods=["GET", "POST"],
+            allow_headers=["*"],
+        )
 
     @app.get("/health")
     def health() -> dict:
