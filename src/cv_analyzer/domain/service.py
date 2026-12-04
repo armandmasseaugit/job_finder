@@ -5,6 +5,9 @@ from cv_analyzer.domain.ports import CVAnalyzer, JobSearch, TextExtractor, Usage
 
 # Below this, the file is a scanned (image) PDF or nearly empty.
 MIN_CV_LENGTH = 200
+# Above this, the file is not a CV; it would only inflate the LLM bill.
+# A long, dense CV is around 15,000 characters.
+MAX_CV_LENGTH = 30_000
 
 
 class CVAnalysisService:
@@ -39,5 +42,9 @@ class CVAnalysisService:
             raise UnreadableCVError(
                 "Not enough readable text in this file. "
                 "If it is a scan, export your CV as a text-based PDF."
+            )
+        if len(text) > MAX_CV_LENGTH:
+            raise UnreadableCVError(
+                "This file is too long for a CV. Upload a CV of a few pages."
             )
         return text

@@ -6,6 +6,7 @@ from cv_analyzer.domain.models import (
     QuotaExceededError,
     UnreadableCVError,
 )
+from cv_analyzer.domain.service import MAX_CV_LENGTH
 from tests.conftest import ANALYSIS, CV_TEXT, OFFER
 
 
@@ -55,3 +56,13 @@ def test_analysis_rejects_out_of_range_score(score):
 def test_job_offer_rejects_non_http_url():
     with pytest.raises(ValueError):
         JobOffer("t", "c", "l", "javascript:alert(1)", "f")
+
+
+def test_rejects_too_long_cv_before_any_quota_or_llm_call(service, analyzer, quota):
+    content = b"x" * (MAX_CV_LENGTH + 1)
+
+    with pytest.raises(UnreadableCVError):
+        service.analyze(content, "cv.txt", "user-1")
+
+    assert analyzer.received is None
+    assert quota.consumed == []
