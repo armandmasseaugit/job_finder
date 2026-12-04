@@ -109,6 +109,14 @@ def test_cors_allows_configured_origin(service):
     assert response.headers["access-control-allow-origin"] == FRONT_END
 
 
+def test_cors_ignores_trailing_slash_in_configured_origin(service):
+    client = TestClient(api.create_app(service, [FRONT_END + "/"]))
+
+    response = _preflight(client, FRONT_END)
+
+    assert response.headers["access-control-allow-origin"] == FRONT_END
+
+
 def test_cors_rejects_other_origins(service):
     client = TestClient(api.create_app(service, [FRONT_END]))
 
