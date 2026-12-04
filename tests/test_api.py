@@ -88,3 +88,40 @@ def test_health(client):
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+FRONT_END = "https://front.example.com"
+
+
+def _preflight(client, origin):
+    return client.options(
+        "/api/analyze",
+        headers={"Origin": origin, "Access-Control-Request-Method": "POST"},
+    )
+
+
+def test_cors_allows_configured_origin(service):
+    client = TestClient(api.create_app(service, [FRONT_END]))
+
+    response = _preflight(client, FRONT_END)
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == FRONT_END
+
+
+def test_cors_rejects_other_origins(service):
+    client = TestClient(api.create_app(service, [FRONT_END]))
+
+    response = _preflight(client, "https://evil.example.com")
+
+    assert "access-control-allow-origin" not in response.headers
+
+
+def test_cors_is_off_by_default(client):
+    response = client.post(
+        "/api/analyze",
+        files={"file": ("cv.txt", CV_TEXT.encode())},
+        headers={"Origin": FRONT_END},
+    )
+
+    assert "access-control-allow-origin" not in response.headers

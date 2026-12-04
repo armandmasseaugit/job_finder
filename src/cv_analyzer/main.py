@@ -26,4 +26,11 @@ service = CVAnalysisService(
         total=int(os.environ.get("DAILY_LIMIT_TOTAL", "300")),
     ),
 )
-app = create_app(service)
+# Comma-separated front-end origins allowed to call the API, e.g.
+# "https://cv-analyzer.example.com". Unset: same-origin only.
+allowed_origins = [
+    origin.strip()
+    for origin in os.environ.get("ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+app = create_app(service, allowed_origins)
