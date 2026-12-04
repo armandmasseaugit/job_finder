@@ -1,5 +1,7 @@
 """Job search backed by Claude with the web search server tool."""
 
+import logging
+
 import anthropic
 from pydantic import BaseModel, ValidationError
 
@@ -10,6 +12,8 @@ MAX_SEARCHES = 5
 # Server-side tool loops can pause; resume at most this many times.
 MAX_CONTINUATIONS = 3
 REPORT_TOOL = "report_offers"
+
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = f"""\
 You are a recruiter looking for open job offers that fit a candidate.
@@ -116,6 +120,7 @@ class ClaudeJobSearch:
                 # Re-send the paused turn: the server resumes where it stopped.
                 messages.append({"role": "assistant", "content": response.content})
         except anthropic.APIError as e:
+            logger.warning("Claude job search call failed: %r", e)
             raise JobSearchFailedError("The job search service is unavailable.") from e
 
         report = next(

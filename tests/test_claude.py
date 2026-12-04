@@ -60,3 +60,14 @@ def test_maps_structured_output_to_domain():
 def test_raises_analysis_failed(client):
     with pytest.raises(AnalysisFailedError):
         ClaudeCVAnalyzer(client).analyze("my cv")
+
+
+def test_logs_api_errors(caplog):
+    error = anthropic.APIConnectionError(
+        request=httpx.Request("POST", "https://api.anthropic.com")
+    )
+
+    with pytest.raises(AnalysisFailedError):
+        ClaudeCVAnalyzer(FakeClient(error=error)).analyze("my cv")
+
+    assert "Claude analysis call failed" in caplog.text

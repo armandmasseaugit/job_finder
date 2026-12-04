@@ -1,11 +1,15 @@
 """CV analyzer backed by Claude (Anthropic API)."""
 
+import logging
+
 import anthropic
 from pydantic import BaseModel
 
 from cv_analyzer.domain.models import Advice, Analysis, AnalysisFailedError
 
 DEFAULT_MODEL = "claude-opus-5-5"
+
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """\
 You are an experienced recruiter reviewing CVs to help candidates improve them.
@@ -60,6 +64,7 @@ class ClaudeCVAnalyzer:
                 fallbacks="default",
             )
         except anthropic.APIError as e:
+            logger.warning("Claude analysis call failed: %r", e)
             raise AnalysisFailedError("The analysis service is unavailable.") from e
 
         output = response.parsed_output
