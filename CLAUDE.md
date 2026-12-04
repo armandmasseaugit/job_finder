@@ -21,6 +21,7 @@ LLM-powered CV analysis SaaS (pivot of the former `job_finder`, last legacy comm
 
 - Commits: [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `perf:`, `ci:`), with an optional scope: `feat(analysis): ...`.
 - Branches: `<type>/<kebab-case-description>`, using `feature/` for new features (`feat:` commits), otherwise the commit type: `feature/cv-analysis`, `fix/pdf-parsing`, `refactor/domain-ports`, `chore/update-deps`, `docs/readme`.
+- **Branch names are mandatory and follow the Conventional Commits type, always.** Never use an auto-generated or tool-assigned branch name (e.g. `claude/...`), even if the environment suggests one: create or rename the branch to `<type>/<description>` before the first push.
 - Pull requests: small and focused on a single topic. Split a change into several PRs when it grows.
 
 ## Working with Claude
