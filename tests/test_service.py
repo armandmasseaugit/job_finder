@@ -1,30 +1,49 @@
 import pytest
 
-from cv_analyzer.domain.models import Analysis, JobOffer, UnreadableCVError
+from cv_analyzer.domain.models import (
+    Analysis,
+    JobOffer,
+    QuotaExceededError,
+    UnreadableCVError,
+)
 from tests.conftest import ANALYSIS, CV_TEXT, OFFER
 
 
-def test_analyzes_extracted_text(service, analyzer):
-    result = service.analyze(CV_TEXT.encode(), "cv.txt")
+def test_analyzes_extracted_text(service, analyzer, quota):
+    result = service.analyze(CV_TEXT.encode(), "cv.txt", "user-1")
 
     assert result == ANALYSIS
     assert analyzer.received == CV_TEXT
+    assert quota.consumed == ["user-1"]
 
 
-def test_finds_jobs_for_extracted_text(service, job_search):
-    result = service.find_jobs(CV_TEXT.encode(), "cv.txt", "  Lyon ")
+def test_finds_jobs_for_extracted_text(service, job_search, quota):
+    result = service.find_jobs(CV_TEXT.encode(), "cv.txt", "user-1", "  Lyon ")
 
     assert result == (OFFER,)
     assert job_search.received == (CV_TEXT, "Lyon")
+    assert quota.consumed == ["user-1"]
 
 
-def test_rejects_cv_without_enough_text(service, analyzer, job_search):
-    with pytest.raises(UnreadableCVError):
-        service.analyze(b"   too short   ", "cv.txt")
-    with pytest.raises(UnreadableCVError):
-        service.find_jobs(b"   too short   ", "cv.txt")
+def test_does_not_call_llm_when_quota_exceeded(service, analyzer, job_search, quota):
+    quota.error = QuotaExceededError("limit")
+
+    with pytest.raises(QuotaExceededError):
+        service.analyze(CV_TEXT.encode(), "cv.txt", "user-1")
+    with pytest.raises(QuotaExceededError):
+        service.find_jobs(CV_TEXT.encode(), "cv.txt", "user-1")
     assert analyzer.received is None
     assert job_search.received is None
+
+
+def test_rejects_cv_without_enough_text(service, analyzer, job_search, quota):
+    with pytest.raises(UnreadableCVError):
+        service.analyze(b"   too short   ", "cv.txt", "user-1")
+    with pytest.raises(UnreadableCVError):
+        service.find_jobs(b"   too short   ", "cv.txt", "user-1")
+    assert analyzer.received is None
+    assert job_search.received is None
+    assert quota.consumed == []
 
 
 @pytest.mark.parametrize("score", [-1, 101])

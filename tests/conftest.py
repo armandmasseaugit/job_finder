@@ -57,6 +57,22 @@ def job_search() -> FakeJobSearch:
     return FakeJobSearch()
 
 
+class FakeQuota:
+    def __init__(self) -> None:
+        self.consumed: list[str] = []
+        self.error: Exception | None = None
+
+    def consume(self, user_id: str) -> None:
+        if self.error:
+            raise self.error
+        self.consumed.append(user_id)
+
+
 @pytest.fixture
-def service(analyzer, job_search) -> CVAnalysisService:
-    return CVAnalysisService(FileTextExtractor(), analyzer, job_search)
+def quota() -> FakeQuota:
+    return FakeQuota()
+
+
+@pytest.fixture
+def service(analyzer, job_search, quota) -> CVAnalysisService:
+    return CVAnalysisService(FileTextExtractor(), analyzer, job_search, quota)
