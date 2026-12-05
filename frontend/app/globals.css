@@ -449,6 +449,47 @@ a {
   color: var(--ink-soft);
 }
 
+/* Job offers */
+.jobs-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.jobs-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.offers {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.offers li {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.offers li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.offers a {
+  font-weight: 600;
+  color: var(--accent);
+}
+.offers p {
+  color: var(--ink-soft);
+}
+
 /* How it works */
 .steps {
   margin-top: 96px;

@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { analyzeCv, getUsage, type Analysis, type Usage } from "@/lib/api";
+import {
+  analyzeCv,
+  findJobs,
+  getUsage,
+  type Analysis,
+  type JobOffer,
+  type Usage,
+} from "@/lib/api";
 
 const ACCEPT = ".pdf,.docx,.txt";
 
@@ -52,8 +59,8 @@ export default function Analyzer() {
     }
   }
 
-  if (analysis) {
-    return <Report analysis={analysis} filename={file?.name} onReset={reset} />;
+  if (analysis && file) {
+    return <Report analysis={analysis} file={file} onReset={reset} />;
   }
 
   if (usage?.remaining === 0 && !loading) {
@@ -140,18 +147,18 @@ export default function Analyzer() {
 
 function Report({
   analysis,
-  filename,
+  file,
   onReset,
 }: {
   analysis: Analysis;
-  filename?: string;
+  file: File;
   onReset: () => void;
 }) {
   const { label, tone } = band(analysis.score);
   return (
     <article className="report" aria-live="polite">
       <header className="report-head">
-        <span>Report{filename ? ` · ${filename}` : ""}</span>
+        <span>Report · {file.name}</span>
         <button type="button" className="link-button" onClick={onReset}>
           Analyze another CV
         </button>
@@ -194,6 +201,74 @@ function Report({
           </ol>
         </section>
       </div>
+
+      <JobOffers file={file} />
     </article>
+  );
+}
+
+function JobOffers({ file }: { file: File }) {
+  const [location, setLocation] = useState("");
+  const [offers, setOffers] = useState<JobOffer[] | null>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
+    setOffers(null);
+    try {
+      setOffers(await findJobs(file, location.trim()));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="panel jobs">
+      <h2 className="section-title">Matching job offers</h2>
+      <form onSubmit={onSubmit} className="jobs-form">
+        <input
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          placeholder="Location (optional), e.g. Paris or remote"
+          maxLength={100}
+          aria-label="Location"
+          disabled={loading}
+        />
+        <button className="button" disabled={loading}>
+          Find jobs
+        </button>
+      </form>
+      {loading && (
+        <p role="status" className="usage">
+          Searching the web… this can take up to two minutes.
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
+      {offers?.length === 0 && <p role="status">No matching offer found.</p>}
+      {offers && offers.length > 0 && (
+        <ol className="offers">
+          {offers.map((o, i) => (
+            <li key={`${i}-${o.url}`}>
+              <a href={o.url} target="_blank" rel="noopener noreferrer">
+                {o.title}
+              </a>
+              <span className="usage">
+                {o.company} · {o.location}
+              </span>
+              <p>{o.fit}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   );
 }
