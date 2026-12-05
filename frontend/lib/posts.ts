@@ -1,4 +1,5 @@
 // Blog articles live in the repo (frontend/content/blog): no CMS.
+import actionVerbs from "@/content/blog/action-verbs-for-cv";
 import atsCv from "@/content/blog/ats-friendly-cv";
 import cvLength from "@/content/blog/how-long-should-a-cv-be";
 import cvSummary from "@/content/blog/how-to-write-a-cv-summary";
@@ -25,7 +26,7 @@ export type Post = {
 };
 
 // Newest first.
-export const POSTS: Post[] = [atsCv, cvSummary, cvLength];
+export const POSTS: Post[] = [actionVerbs, atsCv, cvSummary, cvLength];
 
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
