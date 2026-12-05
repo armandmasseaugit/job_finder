@@ -12,6 +12,14 @@ export type Analysis = {
   advice: Advice[];
 };
 
+export type JobOffer = {
+  title: string;
+  company: string;
+  location: string;
+  url: string;
+  fit: string;
+};
+
 export type Usage = { limit: number; remaining: number };
 
 /** The caller's free allowance for today, or null if the server is unreachable. */
@@ -40,4 +48,26 @@ export async function analyzeCv(file: File): Promise<Analysis> {
     );
   }
   return data as Analysis;
+}
+
+export async function findJobs(
+  file: File,
+  location: string,
+): Promise<JobOffer[]> {
+  const body = new FormData();
+  body.append("file", file);
+  body.append("location", location);
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/api/jobs`, { method: "POST", body });
+  } catch {
+    throw new Error("Could not reach the server. Please try again.");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(
+      typeof data.detail === "string" ? data.detail : "Something went wrong.",
+    );
+  }
+  return (data.offers ?? []) as JobOffer[];
 }
