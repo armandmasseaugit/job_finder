@@ -5,7 +5,10 @@ import { POSTS } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "Blog — CV advice from CV Analyzer",
   description: "Practical, no-fluff advice to write a CV that gets read.",
-  alternates: { canonical: "/blog" },
+  alternates: {
+    canonical: "/blog",
+    types: { "application/rss+xml": "/blog/rss.xml" },
+  },
 };
 
 export default function BlogIndex() {
