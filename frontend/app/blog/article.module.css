@@ -1,0 +1,50 @@
+.subsection {
+  margin-top: 1.5rem;
+}
+.subsection h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.list {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.rewrite {
+  margin: 1rem 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.rewrite > div {
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+.rewrite > div + div {
+  border-top: 1px solid var(--rule);
+}
+.label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+.before {
+  color: var(--bad);
+}
+.after {
+  color: var(--good);
+}
+.why {
+  color: var(--ink-soft);
+}
+.faq dt {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.faq dd {
+  margin: 0.25rem 0 0;
+}
