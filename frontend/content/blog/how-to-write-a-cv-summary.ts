@@ -34,7 +34,7 @@ const post: Post = {
         {
           list: [
             "Identity: your target job title, your years of experience and your field. \"Backend developer with 6 years in fintech\" beats \"passionate developer\".",
-            "Proof: one or two results taken straight from your experience section, with a number, a scale or a name the reader recognises.",
+            "Proof: one or two results taken straight from your experience section (see [action verbs](/blog/action-verbs-for-cv) for stronger bullets), with a number, a scale or a name the reader recognises.",
             "Direction: what you want next, written in the language of the job ad. This is the line you change for each application.",
           ],
         },
