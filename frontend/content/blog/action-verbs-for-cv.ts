@@ -77,7 +77,7 @@ const post: Post = {
           blocks: [
             {
               list: [
-                "Delivered, processed, maintained, handled, resolved, administered, prepared, reconciled",
+                "Delivered, processed, maintained, handled, administered, prepared, reconciled",
                 "Supported, assisted, contributed, collaborated: honest and fine when that was your role, but name what you did",
               ],
             },
@@ -132,8 +132,8 @@ const post: Post = {
               before:
                 "Manage the stock of two warehouses. Previously handled deliveries and was in charge of audits.",
               after:
-                "Manage stock across two warehouses (current role). Handled inbound deliveries and ran quarterly stock audits (previous role).",
-              why: "Use the present tense for your current job and the past tense for earlier ones, and keep it the same within a role.",
+                "Manage stock across two warehouses. Handled inbound deliveries and ran quarterly stock audits.",
+              why: "Here the first sentence sits under the current role and the other two under an earlier one. Use the present tense for your current job, the past tense for earlier ones, and keep it the same within a role.",
             },
           ],
         },
