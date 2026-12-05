@@ -5,7 +5,6 @@ import logging
 import anthropic
 from pydantic import BaseModel, ValidationError
 
-from cv_analyzer.adapters.claude import DEFAULT_MODEL
 from cv_analyzer.domain.models import JobOffer, JobSearchFailedError
 
 MAX_SEARCHES = 5
@@ -81,7 +80,7 @@ def _normalize(url: str) -> str:
 
 
 class ClaudeJobSearch:
-    def __init__(self, client: anthropic.Anthropic, model: str = DEFAULT_MODEL):
+    def __init__(self, client: anthropic.Anthropic, model: str):
         self._client = client
         self._model = model
 

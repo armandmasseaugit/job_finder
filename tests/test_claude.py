@@ -38,7 +38,7 @@ OUTPUT = _AnalysisOutput(
 def test_maps_structured_output_to_domain():
     client = FakeClient(_response(OUTPUT))
 
-    analysis = ClaudeCVAnalyzer(client).analyze("my cv")
+    analysis = ClaudeCVAnalyzer(client, model="m").analyze("my cv")
 
     assert analysis.score == 65
     assert analysis.advice == (Advice("Quantify", "Add results."),)
@@ -59,7 +59,7 @@ def test_maps_structured_output_to_domain():
 )
 def test_raises_analysis_failed(client):
     with pytest.raises(AnalysisFailedError):
-        ClaudeCVAnalyzer(client).analyze("my cv")
+        ClaudeCVAnalyzer(client, model="m").analyze("my cv")
 
 
 def test_logs_api_errors(caplog):
@@ -68,6 +68,6 @@ def test_logs_api_errors(caplog):
     )
 
     with pytest.raises(AnalysisFailedError):
-        ClaudeCVAnalyzer(FakeClient(error=error)).analyze("my cv")
+        ClaudeCVAnalyzer(FakeClient(error=error), model="m").analyze("my cv")
 
     assert "Claude analysis call failed" in caplog.text

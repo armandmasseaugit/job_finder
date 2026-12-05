@@ -7,8 +7,6 @@ from pydantic import BaseModel
 
 from cv_analyzer.domain.models import Advice, Analysis, AnalysisFailedError
 
-DEFAULT_MODEL = "claude-opus-5-5"
-
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """\
@@ -46,7 +44,7 @@ class _AnalysisOutput(BaseModel):
 
 
 class ClaudeCVAnalyzer:
-    def __init__(self, client: anthropic.Anthropic, model: str = DEFAULT_MODEL):
+    def __init__(self, client: anthropic.Anthropic, model: str):
         self._client = client
         self._model = model
 
@@ -58,10 +56,6 @@ class ClaudeCVAnalyzer:
                 system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": f"<cv>\n{cv_text}\n</cv>"}],
                 output_format=_AnalysisOutput,
-                output_config={"effort": "medium"},
-                # If the model refuses, the API retries the request on a fallback model.
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
             )
         except anthropic.APIError as e:
             logger.warning("Claude analysis call failed: %r", e)
