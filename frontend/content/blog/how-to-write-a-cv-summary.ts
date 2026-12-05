@@ -50,7 +50,7 @@ const post: Post = {
         {
           heading: "Mirror the job ad, without copying it",
           blocks: [
-            "Read the ad and note the job title and the two or three skills it repeats. Use the exact title if it is honest (\"Data Analyst\", not \"data ninja\"), and name the skills where you can back them up. Many employers filter applications with an applicant tracking system, and a summary that uses the ad's own words for skills you really have helps both the software and the human reader.",
+            "Read the ad and note the job title and the two or three skills it repeats. Use the exact title if it is honest (\"Data Analyst\", not \"data ninja\"), and name the skills where you can back them up. Many employers filter applications with an [applicant tracking system](/blog/ats-friendly-cv), and a summary that uses the ad's own words for skills you really have helps both the software and the human reader.",
           ],
         },
       ],
