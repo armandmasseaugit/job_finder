@@ -69,5 +69,5 @@ export async function findJobs(
       typeof data.detail === "string" ? data.detail : "Something went wrong.",
     );
   }
-  return data.offers as JobOffer[];
+  return (data.offers ?? []) as JobOffer[];
 }

@@ -60,7 +60,12 @@ export default function Analyzer() {
   }
 
   if (analysis && file) {
-    return <Report analysis={analysis} file={file} onReset={reset} />;
+    return <Report
+        analysis={analysis}
+        file={file}
+        onReset={reset}
+        onSearched={() => getUsage().then(setUsage)}
+      />;
   }
 
   if (usage?.remaining === 0 && !loading) {
@@ -149,10 +154,12 @@ function Report({
   analysis,
   file,
   onReset,
+  onSearched,
 }: {
   analysis: Analysis;
   file: File;
   onReset: () => void;
+  onSearched: () => void;
 }) {
   const { label, tone } = band(analysis.score);
   return (
@@ -202,12 +209,18 @@ function Report({
         </section>
       </div>
 
-      <JobOffers file={file} />
+      <JobOffers file={file} onSearched={onSearched} />
     </article>
   );
 }
 
-function JobOffers({ file }: { file: File }) {
+function JobOffers({
+  file,
+  onSearched,
+}: {
+  file: File;
+  onSearched: () => void;
+}) {
   const [location, setLocation] = useState("");
   const [offers, setOffers] = useState<JobOffer[] | null>(null);
   const [error, setError] = useState("");
@@ -224,6 +237,7 @@ function JobOffers({ file }: { file: File }) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
       setLoading(false);
+      onSearched();
     }
   }
 
