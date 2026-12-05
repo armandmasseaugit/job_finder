@@ -75,6 +75,7 @@ export default function Home() {
 
       <footer className="footer">
         <span>CV Analyzer</span>
+        <Link href="/blog">Blog</Link>
         <span>Your CV is not stored on our servers.</span>
       </footer>
     </>
