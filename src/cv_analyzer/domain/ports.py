@@ -37,3 +37,9 @@ class UsageQuota(Protocol):
     def usage(self, user_id: str) -> Usage:
         """Return `user_id`'s allowance for today, without using any."""
         ...
+
+
+class BotCheck(Protocol):
+    def verify(self, token: str, client_ip: str) -> bool:
+        """Return whether `token` proves the request comes from a human."""
+        ...

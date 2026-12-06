@@ -12,6 +12,7 @@ from cv_analyzer.adapters.claude import ClaudeCVAnalyzer
 from cv_analyzer.adapters.claude_jobs import ClaudeJobSearch
 from cv_analyzer.adapters.extraction import FileTextExtractor
 from cv_analyzer.adapters.quota import DailyQuota
+from cv_analyzer.adapters.turnstile import TurnstileBotCheck
 from cv_analyzer.domain.service import CVAnalysisService
 
 client = anthropic.Anthropic()
@@ -34,4 +35,10 @@ allowed_origins = [
     for origin in os.environ.get("ALLOWED_ORIGINS", "").split(",")
     if origin.strip()
 ]
-app = create_app(service, allowed_origins)
+# Cloudflare Turnstile secret key. Unset: no bot check.
+turnstile_secret = os.environ.get("TURNSTILE_SECRET_KEY")
+app = create_app(
+    service,
+    allowed_origins,
+    TurnstileBotCheck(turnstile_secret) if turnstile_secret else None,
+)
