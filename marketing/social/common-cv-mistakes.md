@@ -12,13 +12,13 @@ Most CVs are not rejected for a lack of talent. They are rejected in the first f
 - Typos and inconsistent dates.
 - Columns, icons and text boxes that software cannot read.
 
-Nine mistakes, each with a fix, and a ten-minute checklist in the first comment.
+Nine mistakes, each with a fix, and a ten-minute checklist in the article (link in the first comment).
 
 #CV #JobSearch #Resume
 
 ## X / Twitter thread
 
-1/ Most CVs are rejected in seconds, and not for a lack of talent. The nine fixable mistakes I see most. 🧵
+1/ Most CVs are rejected in seconds, and not for a lack of talent. Nine fixable mistakes that get CVs rejected. 🧵
 
 2/ Duties instead of results. "Responsible for reporting" says nothing. "Cut report time from 6 hours to 2" does.
 

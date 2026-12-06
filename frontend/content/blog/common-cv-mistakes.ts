@@ -114,7 +114,7 @@ const post: Post = {
     {
       question: "How long do recruiters spend on a CV?",
       answer:
-        "Often only a few seconds on the first pass. That is why the top of the first page, with a clear summary and your most relevant recent role, matters most.",
+        "Recruiters often skim a CV quickly on the first pass. That is why the top of the first page, with a clear summary and your most relevant recent role, matters most.",
     },
     {
       question: "Should I include a photo on my CV?",
