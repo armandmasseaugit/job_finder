@@ -450,6 +450,22 @@ a {
 }
 
 /* Job offers */
+.share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+.share .section-title {
+  margin-bottom: 6px;
+}
+.share p {
+  color: var(--ink-soft);
+}
+.share [role="status"] {
+  flex-basis: 100%;
+}
 .jobs-form {
   display: flex;
   gap: 12px;

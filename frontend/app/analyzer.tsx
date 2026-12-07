@@ -9,6 +9,7 @@ import {
   type JobOffer,
   type Usage,
 } from "@/lib/api";
+import { SITE_URL } from "@/lib/site";
 
 const ACCEPT = ".pdf,.docx,.txt";
 
@@ -210,6 +211,8 @@ function Report({
       </div>
 
       <JobOffers file={file} onSearched={onSearched} />
+
+      <ShareWithFriend />
     </article>
   );
 }
@@ -282,6 +285,51 @@ function JobOffers({
             </li>
           ))}
         </ol>
+      )}
+    </section>
+  );
+}
+
+// Shares only the site link, never the CV, its file name or its score.
+const SHARE = {
+  title: "Free CV checker",
+  text: "Get a recruiter's score and concrete advice on your CV, for free:",
+  url: SITE_URL,
+};
+
+function ShareWithFriend() {
+  const [status, setStatus] = useState("");
+
+  async function share() {
+    if (navigator.share) {
+      try {
+        await navigator.share(SHARE);
+      } catch {
+        // Closing the share sheet is not an error.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${SHARE.text} ${SHARE.url}`);
+      setStatus("Link copied. Paste it in a message to your friend.");
+    } catch {
+      setStatus(`Copy this link to share it: ${SHARE.url}`);
+    }
+  }
+
+  return (
+    <section className="panel share">
+      <div>
+        <h2 className="section-title">Know someone looking for a job?</h2>
+        <p>Send them the free CV checker. Your CV and score stay private.</p>
+      </div>
+      <button type="button" className="button" onClick={share}>
+        Share with a friend
+      </button>
+      {status && (
+        <p role="status" className="usage">
+          {status}
+        </p>
       )}
     </section>
   );
