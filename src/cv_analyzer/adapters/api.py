@@ -17,6 +17,7 @@ from cv_analyzer.domain.models import (
     UnreadableCVError,
     UnsupportedFormatError,
 )
+from cv_analyzer.domain.ports import BotCheck
 from cv_analyzer.domain.service import CVAnalysisService
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
@@ -24,10 +25,13 @@ STATIC_DIR = Path(__file__).parent / "static"
 
 
 def create_app(
-    service: CVAnalysisService, allowed_origins: Sequence[str] = ()
+    service: CVAnalysisService,
+    allowed_origins: Sequence[str] = (),
+    bot_check: BotCheck | None = None,
 ) -> FastAPI:
     """Build the app. `allowed_origins` lists the front ends that may call the
-    API from a browser (CORS); empty means same-origin only."""
+    API from a browser (CORS); empty means same-origin only. With a `bot_check`,
+    the paid endpoints require a valid `turnstile_token` form field."""
     app = FastAPI(title="CV Analyzer")
     if allowed_origins:
         app.add_middleware(
@@ -46,8 +50,17 @@ def create_app(
     def usage(request: Request) -> dict:
         return asdict(service.usage(client_ip(request)))
 
+    def require_human(request: Request, token: str) -> None:
+        if bot_check and not bot_check.verify(token, client_ip(request)):
+            raise HTTPException(403, "Bot check failed. Reload the page and retry.")
+
     @app.post("/api/analyze")
-    def analyze(request: Request, file: UploadFile) -> dict:
+    def analyze(
+        request: Request,
+        file: UploadFile,
+        turnstile_token: Annotated[str, Form(max_length=2048)] = "",
+    ) -> dict:
+        require_human(request, turnstile_token)
         with _http_errors():
             analysis = service.analyze(
                 _read(file), file.filename or "", client_ip(request)
@@ -59,7 +72,9 @@ def create_app(
         request: Request,
         file: UploadFile,
         location: Annotated[str, Form(max_length=100)] = "",
+        turnstile_token: Annotated[str, Form(max_length=2048)] = "",
     ) -> dict:
+        require_human(request, turnstile_token)
         with _http_errors():
             offers = service.find_jobs(
                 _read(file), file.filename or "", client_ip(request), location
