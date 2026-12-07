@@ -26,7 +26,7 @@ const post: Post = {
               before: "Responsible for monthly reporting.",
               after:
                 "Automated the monthly report in Excel, cutting preparation time from 6 hours to 2.",
-              why: "The second version shows an action, a result and a scale. See our guide to [action verbs](/blog/action-verbs-for-cv). The figures are illustrative: use your own.",
+              why: "The second version shows an action, a result and a scale. See our guides to [action verbs](/blog/action-verbs-for-cv) and [showing results with numbers](/blog/quantify-achievements-on-cv). The figures are illustrative: use your own.",
             },
           ],
         },
