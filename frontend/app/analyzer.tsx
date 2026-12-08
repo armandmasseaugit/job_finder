@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -218,6 +219,8 @@ function Report({
 
       <JobOffers file={file} onSearched={onSearched} />
 
+      <RewriteFakeDoor />
+
       <ShareWithFriend />
     </article>
   );
@@ -297,6 +300,37 @@ function JobOffers({
 }
 
 // Shares only the site link, never the CV, its file name or its score.
+// Fake door: measures interest in a paid feature that does not exist yet.
+function RewriteFakeDoor() {
+  const [clicked, setClicked] = useState(false);
+
+  return (
+    <section className="panel share">
+      <div>
+        <h2 className="section-title">Want a full rewrite of your CV?</h2>
+        <p>We could rewrite it and tailor it to a specific job. Coming soon.</p>
+      </div>
+      <button
+        type="button"
+        className="button"
+        disabled={clicked}
+        onClick={() => {
+          track("rewrite_click");
+          setClicked(true);
+        }}
+      >
+        Get a full rewrite
+      </button>
+      {clicked && (
+        <p role="status" className="usage">
+          Thanks for your interest! This feature is not ready yet. Your click
+          helps us decide whether to build it.
+        </p>
+      )}
+    </section>
+  );
+}
+
 const SHARE = {
   title: "Free CV checker",
   text: "Get a recruiter's score and concrete advice on your CV, for free:",
