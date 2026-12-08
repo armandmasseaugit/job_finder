@@ -26,7 +26,7 @@ docker build -t cv-analyzer .
 docker run -p 8000:8000 -e ANTHROPIC_API_KEY=... cv-analyzer
 ```
 
-The server listens on `$PORT` (default `8000`). CI builds the image on every pull request and pushes it to `ghcr.io/armandmasseaugit/cv-analyzer` tagged `<short-sha>-<run-number>` (e.g. `84c05dc-57`) on `main`.
+The server listens on `$PORT` (default `8000`). CI builds the image on every pull request and pushes it to `ghcr.io/armandmasseaugit/cv-analyzer` tagged `<short-sha>-<run-number>` (e.g. `84c05dc-57`) and `main` (always the latest `main` build) on `main`.
 
 ## Tests
 
@@ -44,7 +44,7 @@ On every pull request: `ruff format` (commits the fix to the branch if needed), 
 `main` deploys automatically: CI pushes the image, then calls the Render deploy hook with that exact tag (`imgURL` parameter). One-time setup:
 
 1. Make the GHCR package `cv-analyzer` public (GitHub > Packages > Package settings), or add GHCR credentials in Render.
-2. Create a Render **Web Service** from an existing image: `ghcr.io/armandmasseaugit/cv-analyzer:<tag>`.
+2. Create a Render **Web Service** from an existing image: `ghcr.io/armandmasseaugit/cv-analyzer:main`. Keep the `main` tag in the service settings: a redeploy from the dashboard then always runs the latest `main` build, never an old one.
 3. In the service environment, set `ANTHROPIC_API_KEY`, `ANALYSIS_MODEL` (e.g. `claude-haiku-5-5`) and `JOBS_MODEL` (e.g. `claude-sonnet-5-5`, must support web search) and optionally `ALLOWED_ORIGINS` (comma-separated origins of a separate front end allowed to call the API) and `TURNSTILE_SECRET_KEY` (Cloudflare Turnstile secret: when set, `/api/analyze` and `/api/jobs` reject requests without a valid `turnstile_token` form field with 403). Render sets `$PORT`, which the container listens on. Set the health check path to `/health`.
 4. Copy the service's deploy hook URL (Settings > Deploy Hook) into the repository secret `RENDER_DEPLOY_HOOK_URL`.
 
