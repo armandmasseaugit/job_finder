@@ -4,6 +4,7 @@ import anthropic
 import httpx
 import pytest
 
+from cv_analyzer.adapters import claude_jobs
 from cv_analyzer.adapters.claude import (
     SYSTEM_PROMPT,
     ClaudeCVAnalyzer,
@@ -79,7 +80,5 @@ def test_logs_api_errors(caplog):
 
 
 def test_prompts_require_english_output():
-    from cv_analyzer.adapters import claude_jobs
-
     assert "in English" in SYSTEM_PROMPT
     assert "in English" in claude_jobs.SYSTEM_PROMPT
