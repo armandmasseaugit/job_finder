@@ -61,7 +61,8 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     outputs:
-      image: ${{ steps.meta.outputs.tags }}
+      # The build tag only (tags are sorted by priority, highest first).
+      image: ${{ fromJSON(steps.meta.outputs.json).tags[0] }}
     permissions:
       contents: read
       packages: write
@@ -78,7 +79,12 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository_owner }}/cv-analyzer
-          tags: type=sha,prefix=,suffix=-${{ github.run_number }}
+          # <short-sha>-<run> pins each build; `main` always points to the
+          # latest main build, so a redeploy from the Render dashboard never
+          # rolls production back to an old image.
+          tags: |
+            type=sha,prefix=,suffix=-${{ github.run_number }},priority=200
+            type=raw,value=main,priority=100,enable={{is_default_branch}}
       - uses: docker/build-push-action@v7
         with:
           context: .
