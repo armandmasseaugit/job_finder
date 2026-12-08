@@ -84,6 +84,7 @@ export default function PrivacyPage() {
       <footer className="footer">
         <span>CV Analyzer</span>
         <Link href="/blog">Blog</Link>
+        <Link href="/terms">Terms</Link>
         <Link href="/">Home</Link>
       </footer>
     </>

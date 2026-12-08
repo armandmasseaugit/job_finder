@@ -145,7 +145,7 @@ export default function Analyzer() {
 
       <p className="usage">
         Your CV is sent to Claude to be analyzed and is not stored by the app.{" "}
-        <Link href="/privacy">Privacy</Link>
+        <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
       </p>
 
       {error && (
