@@ -51,7 +51,7 @@ const post: Post = {
         {
           heading: "5. Unexplained gaps and unclear dates",
           blocks: [
-            "Missing months or years raise questions that you will not be there to answer. Give a month and a year for each role, and add one short line for a gap (study, caring, a career break, a move). A plain, honest line is better than silence.",
+            "Missing months or years raise questions that you will not be there to answer. Give a month and a year for each role, and add one short line for a gap (study, caring, a career break, a move). A plain, honest line is better than silence: see [how to explain a career gap](/blog/explain-career-gap-on-cv) for wording by reason.",
           ],
         },
       ],

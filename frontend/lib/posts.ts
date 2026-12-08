@@ -3,6 +3,7 @@ import actionVerbs from "@/content/blog/action-verbs-for-cv";
 import atsCv from "@/content/blog/ats-friendly-cv";
 import commonMistakes from "@/content/blog/common-cv-mistakes";
 import quantify from "@/content/blog/quantify-achievements-on-cv";
+import careerGap from "@/content/blog/explain-career-gap-on-cv";
 import cvLength from "@/content/blog/how-long-should-a-cv-be";
 import cvSummary from "@/content/blog/how-to-write-a-cv-summary";
 
@@ -28,7 +29,7 @@ export type Post = {
 };
 
 // Newest first.
-export const POSTS: Post[] = [quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
+export const POSTS: Post[] = [careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
 
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
