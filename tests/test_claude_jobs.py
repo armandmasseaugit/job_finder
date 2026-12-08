@@ -94,3 +94,11 @@ def test_resumes_paused_turn():
 def test_raises_job_search_failed(client):
     with pytest.raises(JobSearchFailedError):
         ClaudeJobSearch(client, model="m").search("my cv", "")
+
+
+def test_prompt_makes_the_requested_location_win_over_the_cv():
+    client = FakeClient(_response(_report()))
+
+    ClaudeJobSearch(client, model="m").search("cv living in Zurich", "Paris")
+
+    assert "always wins over" in client.calls[0]["system"]
