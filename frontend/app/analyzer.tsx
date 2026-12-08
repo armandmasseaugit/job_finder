@@ -299,7 +299,6 @@ function JobOffers({
   );
 }
 
-// Shares only the site link, never the CV, its file name or its score.
 // Fake door: measures interest in a paid feature that does not exist yet.
 function RewriteFakeDoor() {
   const [clicked, setClicked] = useState(false);
@@ -331,6 +330,7 @@ function RewriteFakeDoor() {
   );
 }
 
+// Shares only the site link, never the CV, its file name or its score.
 const SHARE = {
   title: "Free CV checker",
   text: "Get a recruiter's score and concrete advice on your CV, for free:",
