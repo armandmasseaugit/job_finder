@@ -28,7 +28,7 @@ Produce:
 quotes the relevant part of the CV when useful.
 
 Base your review only on the content of the CV and do not invent anything. \
-Write your answer in the language of the CV."""
+Always write your answer in English, whatever the language of the CV."""
 
 
 class _AdviceOutput(BaseModel):
