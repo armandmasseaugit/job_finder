@@ -4,9 +4,9 @@ import Link from "next/link";
 const CONTACT_EMAIL = "armandbali23@gmail.com";
 
 export const metadata: Metadata = {
-  title: "Privacy — CV Analyzer",
+  title: "Privacy — Red Pen",
   description:
-    "What happens to your CV when you use CV Analyzer: what is processed, who receives it and what is kept.",
+    "What happens to your CV when you use Red Pen: what is processed, who receives it and what is kept.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -14,8 +14,8 @@ export default function PrivacyPage() {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark" aria-label="CV Analyzer, home">
-          CV<span className="wordmark-mark">/</span>Analyzer
+        <Link href="/" className="wordmark" aria-label="Red Pen, home">
+          Red<span className="wordmark-mark">/</span>Pen
         </Link>
         <span className="masthead-note">Privacy</span>
       </header>
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
         </article>
       </main>
       <footer className="footer">
-        <span>CV Analyzer</span>
+        <span>Red Pen</span>
         <Link href="/blog">Blog</Link>
         <Link href="/">Home</Link>
       </footer>

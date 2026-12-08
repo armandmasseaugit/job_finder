@@ -20,7 +20,7 @@ export function GET() {
   ).join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>CV Analyzer blog</title>
+<title>Red Pen blog</title>
 <link>${SITE_URL}/blog</link>
 <description>Practical advice to write a CV that gets read.</description>
 ${items}

@@ -51,7 +51,7 @@ def test_serves_frontend(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert "CV Analyzer" in response.text
+    assert "Red Pen" in response.text
 
 
 @pytest.mark.parametrize("endpoint", ["/api/analyze", "/api/jobs"])

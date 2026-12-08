@@ -1,6 +1,6 @@
-# CV Analyzer front end
+# Red Pen front end
 
-Next.js (App Router, TypeScript) front end for the CV Analyzer API.
+Next.js (App Router, TypeScript) front end for the Red Pen API.
 
 ## Develop
 

@@ -7,12 +7,12 @@ const DESCRIPTION =
   "Paste your CV and see its word count, its estimated page count and whether it fits the one-page or two-page rule for your experience.";
 
 export const metadata: Metadata = {
-  title: `${TITLE} — CV Analyzer`,
+  title: `${TITLE} — Red Pen`,
   description: DESCRIPTION,
   alternates: { canonical: "/tools/cv-length-checker" },
   openGraph: {
     type: "website",
-    siteName: "CV Analyzer",
+    siteName: "Red Pen",
     title: TITLE,
     description: DESCRIPTION,
     url: "/tools/cv-length-checker",
@@ -23,8 +23,8 @@ export default function CvLengthCheckerPage() {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark" aria-label="CV Analyzer, home">
-          CV<span className="wordmark-mark">/</span>Analyzer
+        <Link href="/" className="wordmark" aria-label="Red Pen, home">
+          Red<span className="wordmark-mark">/</span>Pen
         </Link>
         <span className="masthead-note">Free tool</span>
       </header>
@@ -51,7 +51,7 @@ export default function CvLengthCheckerPage() {
         </aside>
       </main>
       <footer className="footer">
-        <span>CV Analyzer</span>
+        <span>Red Pen</span>
         <Link href="/blog">Blog</Link>
         <Link href="/privacy">Privacy</Link>
         <span>Your CV is not stored on our servers.</span>

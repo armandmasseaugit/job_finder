@@ -32,7 +32,7 @@ def create_app(
     """Build the app. `allowed_origins` lists the front ends that may call the
     API from a browser (CORS); empty means same-origin only. With a `bot_check`,
     the paid endpoints require a valid `turnstile_token` form field."""
-    app = FastAPI(title="CV Analyzer")
+    app = FastAPI(title="Red Pen")
     if allowed_origins:
         app.add_middleware(
             CORSMiddleware,
