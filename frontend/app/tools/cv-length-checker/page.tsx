@@ -53,6 +53,7 @@ export default function CvLengthCheckerPage() {
       <footer className="footer">
         <span>CV Analyzer</span>
         <Link href="/blog">Blog</Link>
+        <Link href="/privacy">Privacy</Link>
         <span>Your CV is not stored on our servers.</span>
       </footer>
     </>

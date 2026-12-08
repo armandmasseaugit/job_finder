@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   analyzeCv,
@@ -141,6 +142,11 @@ export default function Analyzer() {
           )}
         </div>
       )}
+
+      <p className="usage">
+        Your CV is sent to Claude to be analyzed and is not stored by the app.{" "}
+        <Link href="/privacy">Privacy</Link>
+      </p>
 
       {error && (
         <p role="alert" className="error">
