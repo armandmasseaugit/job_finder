@@ -10,7 +10,7 @@ const post: Post = {
     {
       heading: "The short answer",
       blocks: [
-        "Aim for one page if you have under ten years of experience, and two pages at most if you have more. Recruiters spend seconds on a first pass, so every line must earn its place.",
+        "Aim for one page if you have under ten years of experience, and two pages at most if you have more. (In the US, the same document is called a resume: see [CV vs resume](/blog/cv-vs-resume).) Recruiters spend seconds on a first pass, so every line must earn its place.",
       ],
     },
     {
