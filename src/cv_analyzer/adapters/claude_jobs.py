@@ -25,6 +25,11 @@ web search to find current, open job offers that fit them. Prefer job boards and
 company career pages. Only keep offers you actually found in search results, with \
 the exact URL of the offer; never invent or guess a URL.
 
+The user message gives a location. When it names a place, it always wins over \
+any place mentioned in the CV (the candidate may be looking elsewhere than where \
+they live): only keep offers in that place, or remote offers open to candidates \
+there. When no place is given, the CV may guide the region.
+
 When done, call the {REPORT_TOOL} tool once with the best offers (8 at most), \
 most relevant first. For each offer, "fit" is one or two sentences on why it \
 matches this CV. Always write "fit" in English, whatever the language of the CV \
