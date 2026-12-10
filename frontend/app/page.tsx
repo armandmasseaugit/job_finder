@@ -78,6 +78,7 @@ export default function Home() {
         <Link href="/blog">Blog</Link>
         <Link href="/tools/cv-length-checker">CV length checker</Link>
         <Link href="/privacy">Privacy</Link>
+        <Link href="/terms">Terms</Link>
         <span>Your CV is not stored on our servers.</span>
       </footer>
     </>
