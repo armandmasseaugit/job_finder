@@ -27,8 +27,8 @@ the exact URL of the offer; never invent or guess a URL.
 
 When done, call the {REPORT_TOOL} tool once with the best offers (8 at most), \
 most relevant first. For each offer, "fit" is one or two sentences on why it \
-matches this CV. Write "fit" in the language of the CV. Report an empty list if \
-nothing relevant was found."""
+matches this CV. Always write "fit" in English, whatever the language of the CV \
+or of the offer. Report an empty list if nothing relevant was found."""
 
 
 class _OfferOutput(BaseModel):
