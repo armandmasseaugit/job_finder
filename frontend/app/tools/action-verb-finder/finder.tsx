@@ -29,8 +29,8 @@ export default function VerbFinder() {
         <section className="panel verdict" aria-live="polite">
           {matches.length === 0 ? (
             <blockquote>
-              No weak phrases found. Your bullets already open with strong
-              verbs.
+              None of the common weak phrases we check for were found. Read your
+              bullets once more to make sure each opens with a strong verb.
             </blockquote>
           ) : (
             <ul>
