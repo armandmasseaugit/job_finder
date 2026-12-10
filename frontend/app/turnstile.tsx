@@ -13,6 +13,7 @@ type Api = {
       sitekey: string;
       callback: (token: string) => void;
       "expired-callback": () => void;
+      "error-callback": () => void;
     },
   ) => string;
   remove: (id: string) => void;
@@ -53,6 +54,7 @@ export default function Turnstile({
         sitekey: SITE_KEY,
         callback: (token) => callback.current(token),
         "expired-callback": () => callback.current(""),
+        "error-callback": () => callback.current(""),
       });
     };
     mount();
