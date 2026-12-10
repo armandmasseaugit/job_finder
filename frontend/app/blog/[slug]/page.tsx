@@ -81,12 +81,12 @@ export async function generateMetadata({
   const post = getPost((await params).slug);
   if (!post) return {};
   return {
-    title: `${post.title} — CV Analyzer`,
+    title: `${post.title} — Red Pen`,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      siteName: "CV Analyzer",
+      siteName: "Red Pen",
       title: post.title,
       description: post.description,
       url: `/blog/${post.slug}`,
@@ -130,8 +130,8 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
         />
       )}
       <header className="masthead">
-        <Link href="/" className="wordmark" aria-label="CV Analyzer, home">
-          CV<span className="wordmark-mark">/</span>Analyzer
+        <Link href="/" className="wordmark" aria-label="Red Pen, home">
+          Red<span className="wordmark-mark">/</span>Pen
         </Link>
         <Link href="/blog" className="masthead-note">
           Blog

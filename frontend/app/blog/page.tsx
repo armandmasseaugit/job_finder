@@ -3,7 +3,7 @@ import Link from "next/link";
 import { POSTS } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Blog — CV advice from CV Analyzer",
+  title: "Blog — CV advice from Red Pen",
   description: "Practical, no-fluff advice to write a CV that gets read.",
   alternates: {
     canonical: "/blog",
@@ -15,8 +15,8 @@ export default function BlogIndex() {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark" aria-label="CV Analyzer, home">
-          CV<span className="wordmark-mark">/</span>Analyzer
+        <Link href="/" className="wordmark" aria-label="Red Pen, home">
+          Red<span className="wordmark-mark">/</span>Pen
         </Link>
         <Link href="/blog" className="masthead-note">
           Blog

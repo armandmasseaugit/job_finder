@@ -21,7 +21,7 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
 });
 
-const TITLE = "CV Analyzer — your CV, read like a recruiter reads it";
+const TITLE = "Red Pen — your CV, read like a recruiter reads it";
 const DESCRIPTION =
   "Upload your CV and get a score out of 100, an honest verdict and the changes that matter most.";
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "CV Analyzer",
+    siteName: "Red Pen",
     title: TITLE,
     description: DESCRIPTION,
     url: "/",

@@ -5,7 +5,7 @@ import Analyzer from "./analyzer";
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "CV Analyzer",
+  name: "Red Pen",
   url: SITE_URL,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
@@ -37,8 +37,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
       />
       <header className="masthead">
-        <Link href="/" className="wordmark" aria-label="CV Analyzer, home">
-          CV<span className="wordmark-mark">/</span>Analyzer
+        <Link href="/" className="wordmark" aria-label="Red Pen, home">
+          Red<span className="wordmark-mark">/</span>Pen
         </Link>
         <span className="masthead-note">Free · no account needed</span>
       </header>
@@ -74,7 +74,7 @@ export default function Home() {
       </main>
 
       <footer className="footer">
-        <span>CV Analyzer</span>
+        <span>Red Pen</span>
         <Link href="/blog">Blog</Link>
         <Link href="/tools/cv-length-checker">CV length checker</Link>
         <Link href="/privacy">Privacy</Link>
