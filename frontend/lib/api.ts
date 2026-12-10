@@ -32,9 +32,13 @@ export async function getUsage(): Promise<Usage | null> {
   }
 }
 
-export async function analyzeCv(file: File): Promise<Analysis> {
+export async function analyzeCv(
+  file: File,
+  turnstileToken: string,
+): Promise<Analysis> {
   const body = new FormData();
   body.append("file", file);
+  body.append("turnstile_token", turnstileToken);
   let response: Response;
   try {
     response = await fetch(`${API_URL}/api/analyze`, { method: "POST", body });
@@ -53,9 +57,11 @@ export async function analyzeCv(file: File): Promise<Analysis> {
 export async function findJobs(
   file: File,
   location: string,
+  turnstileToken: string,
 ): Promise<JobOffer[]> {
   const body = new FormData();
   body.append("file", file);
+  body.append("turnstile_token", turnstileToken);
   body.append("location", location);
   let response: Response;
   try {
