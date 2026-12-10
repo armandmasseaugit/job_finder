@@ -31,7 +31,17 @@ export type Post = {
 };
 
 // Newest first.
-export const POSTS: Post[] = [coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
+export const POSTS: Post[] = [
+  coverLetter,
+  cvVsResume,
+  careerGap,
+  quantify,
+  commonMistakes,
+  actionVerbs,
+  atsCv,
+  cvSummary,
+  cvLength,
+];
 
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);

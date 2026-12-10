@@ -6,7 +6,10 @@ import { matchKeywords } from "@/lib/cv-keywords";
 export default function KeywordChecker() {
   const [cv, setCv] = useState("");
   const [offer, setOffer] = useState("");
-  const result = cv.trim() && offer.trim() ? matchKeywords(cv, offer) : null;
+  const match = cv.trim() && offer.trim() ? matchKeywords(cv, offer) : null;
+  const result =
+    match && match.matched.length + match.missing.length > 0 ? match : null;
+  const noKeywords = match !== null && result === null;
 
   return (
     <div className="length-checker">
@@ -33,6 +36,12 @@ export default function KeywordChecker() {
           Checked in your browser. Nothing is sent or stored.
         </p>
       </section>
+
+      {noKeywords && (
+        <p className="usage" aria-live="polite">
+          No key words found in the offer. Paste the full job description.
+        </p>
+      )}
 
       {result && (
         <section

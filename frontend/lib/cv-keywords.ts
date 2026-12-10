@@ -10,7 +10,7 @@ const STOP_WORDS = new Set(
   ).split(" "),
 );
 
-const MIN_LENGTH = 3;
+const MIN_LENGTH = 2;
 const MAX_KEYWORDS = 25;
 
 export type KeywordMatch = {
@@ -22,7 +22,7 @@ export type KeywordMatch = {
 function tokenize(text: string): string[] {
   return (
     text.toLowerCase().match(/[a-z0-9][a-z0-9+#.]*[a-z0-9+#]|[a-z0-9]/g) ?? []
-  );
+  ).map(singular);
 }
 
 // Most frequent meaningful words of the offer, ties broken by first appearance.
