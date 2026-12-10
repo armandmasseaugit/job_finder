@@ -149,7 +149,7 @@ const post: Post = {
       blocks: [
         "Your CV states the facts; the cover letter can add one sentence of context and one about why you are ready now. No more.",
         "Example: \"After two years caring for a family member, I am returning to finance full time. During my break I kept my skills current with a Power BI certification, and I am keen to bring my month-end close experience to your team.\"",
-        "If the gap is short or obvious from the CV, you do not need to mention it in the letter at all.",
+        "If the gap is short or obvious from the CV, you do not need to mention it in the letter at all. For the rest of the letter, see [how to write a cover letter](/blog/how-to-write-a-cover-letter).",
       ],
     },
     {
