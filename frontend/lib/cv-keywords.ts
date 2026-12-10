@@ -19,6 +19,13 @@ export type KeywordMatch = {
   percent: number;
 };
 
+// Strips a plural "s" so "APIs" matches "API" ("ss", e.g. "business", is kept).
+function singular(word: string): string {
+  return word.length > 3 && word.endsWith("s") && !word.endsWith("ss")
+    ? word.slice(0, -1)
+    : word;
+}
+
 function tokenize(text: string): string[] {
   return (
     text.toLowerCase().match(/[a-z0-9][a-z0-9+#.]*[a-z0-9+#]|[a-z0-9]/g) ?? []
