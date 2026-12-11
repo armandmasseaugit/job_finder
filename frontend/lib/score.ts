@@ -1,6 +1,6 @@
 // Parses the score segment of a share URL: an integer from 0 to 100, or null.
 export function parseScore(value: string): number | null {
-  if (!/^\d{1,3}$/.test(value)) return null;
+  if (!/^(0|[1-9]\d?|100)$/.test(value)) return null;
   const score = Number(value);
   return score <= 100 ? score : null;
 }

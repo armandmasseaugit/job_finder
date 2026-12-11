@@ -40,7 +40,7 @@ export default async function ScoreImage({
         </span>
       </div>
       <div style={{ display: "flex", fontSize: 32, color: "#5b564c" }}>
-        Get your free score and advice on redpencv.com
+        Get your free score and advice on Red Pen
       </div>
     </div>,
     size,

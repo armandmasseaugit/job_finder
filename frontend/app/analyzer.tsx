@@ -223,7 +223,9 @@ function Report({
 
       <RewriteFakeDoor />
 
-      <ShareWithFriend score={analysis.score} />
+      <ShareWithFriend
+        score={Math.min(100, Math.max(0, Math.round(analysis.score)))}
+      />
     </article>
   );
 }
