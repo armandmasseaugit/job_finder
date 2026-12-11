@@ -35,8 +35,8 @@ export default function CvLengthCheckerPage() {
           <p className="lead">
             One page under ten years of experience, two pages at most above (
             <Link href="/blog/how-long-should-a-cv-be">why</Link>). Paste your
-            CV to see where it stands. Page counts are estimated from the
-            number of words.
+            CV to see where it stands. Page counts are estimated from the number
+            of words.
           </p>
         </section>
 

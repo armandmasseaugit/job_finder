@@ -27,9 +27,9 @@ export default function PrivacyPage() {
           <section>
             <h2>Your CV</h2>
             <p>
-              Your CV file and its text are processed in memory for the
-              duration of your request only. The app does not write them to
-              disk or to any database.
+              Your CV file and its text are processed in memory for the duration
+              of your request only. The app does not write them to disk or to
+              any database.
             </p>
           </section>
 
@@ -39,10 +39,7 @@ export default function PrivacyPage() {
               The text of your CV is sent to Anthropic, through the Claude API,
               to produce the analysis and the job search. How Anthropic handles
               API data is described in{" "}
-              <a
-                href="https://www.anthropic.com/legal/privacy"
-                rel="noopener"
-              >
+              <a href="https://www.anthropic.com/legal/privacy" rel="noopener">
                 Anthropic&apos;s privacy policy
               </a>
               . We do not sell your data and do not use it for advertising.
