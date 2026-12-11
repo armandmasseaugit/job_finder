@@ -164,7 +164,7 @@ const post: Post = {
           ],
         },
         "Example: \"I was made redundant when the company closed its London office. I used the next six months to finish a data analytics certificate and do two small freelance dashboards for local businesses. I'm now looking for a full-time analyst role, and your focus on retail data is exactly where I want to go.\"",
-        "Practise it out loud until it sounds like a fact, not an excuse. Then stop talking and let the interviewer move on.",
+        "Practise it out loud until it sounds like a fact, not an excuse. Then stop talking and let the interviewer move on. The break will often come up in your answer to the first question too: see [how to answer \"Tell me about yourself\"](/blog/tell-me-about-yourself).",
       ],
     },
     {
