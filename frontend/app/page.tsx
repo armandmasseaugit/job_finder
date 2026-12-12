@@ -77,6 +77,7 @@ export default function Home() {
         <span>Red Pen</span>
         <Link href="/blog">Blog</Link>
         <Link href="/tools/cv-length-checker">CV length checker</Link>
+        <Link href="/tools/cv-keyword-checker">CV keyword checker</Link>
         <Link href="/tools/action-verb-finder">Action verb finder</Link>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
