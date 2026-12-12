@@ -52,8 +52,10 @@ export default function Analyzer() {
     setLoading(true);
     setError("");
     setAnalysis(null);
+    track("analysis_started");
     try {
       setAnalysis(await analyzeCv(file));
+      track("analysis_completed");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
