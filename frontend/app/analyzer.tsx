@@ -65,12 +65,14 @@ export default function Analyzer() {
   }
 
   if (analysis && file) {
-    return <Report
+    return (
+      <Report
         analysis={analysis}
         file={file}
         onReset={reset}
         onSearched={() => getUsage().then(setUsage)}
-      />;
+      />
+    );
   }
 
   if (usage?.remaining === 0 && !loading) {
@@ -223,7 +225,9 @@ function Report({
 
       <RewriteFakeDoor />
 
-      <ShareWithFriend />
+      <ShareWithFriend
+        score={Math.min(100, Math.max(0, Math.round(analysis.score)))}
+      />
     </article>
   );
 }
@@ -332,30 +336,29 @@ function RewriteFakeDoor() {
   );
 }
 
-// Shares only the site link, never the CV, its file name or its score.
-const SHARE = {
-  title: "Free CV checker",
-  text: "Get a recruiter's score and concrete advice on your CV, for free:",
-  url: SITE_URL,
-};
-
-function ShareWithFriend() {
+// Shares only the score number, never the CV or its file name.
+function ShareWithFriend({ score }: { score: number }) {
   const [status, setStatus] = useState("");
+  const data = {
+    title: "My CV score",
+    text: `My CV scored ${score}/100 on Red Pen. Check yours for free:`,
+    url: `${SITE_URL}/score/${score}`,
+  };
 
   async function share() {
     if (navigator.share) {
       try {
-        await navigator.share(SHARE);
+        await navigator.share(data);
       } catch {
         // Closing the share sheet is not an error.
       }
       return;
     }
     try {
-      await navigator.clipboard.writeText(`${SHARE.text} ${SHARE.url}`);
+      await navigator.clipboard.writeText(`${data.text} ${data.url}`);
       setStatus("Link copied. Paste it in a message to your friend.");
     } catch {
-      setStatus(`Copy this link to share it: ${SHARE.url}`);
+      setStatus(`Copy this link to share it: ${data.url}`);
     }
   }
 
@@ -363,10 +366,13 @@ function ShareWithFriend() {
     <section className="panel share">
       <div>
         <h2 className="section-title">Know someone looking for a job?</h2>
-        <p>Send them the free CV checker. Your CV and score stay private.</p>
+        <p>
+          Share your score with a friend. Only the number is shared, never your
+          CV.
+        </p>
       </div>
       <button type="button" className="button" onClick={share}>
-        Share with a friend
+        Share my score
       </button>
       {status && (
         <p role="status" className="usage">
