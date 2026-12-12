@@ -132,7 +132,7 @@ const post: Post = {
         {
           heading: "Changing careers",
           blocks: [
-            "Name the new target role in the first sentence, then spend paragraph 2 translating past results into the new field's language. Explain the move in one sentence, focused on what draws you to the new work rather than what you are leaving.",
+            "Name the new target role in the first sentence, then spend paragraph 2 translating past results into the new field's language. Explain the move in one sentence, focused on what draws you to the new work rather than what you are leaving. For the CV itself, see [how to write a CV for a career change](/blog/career-change-cv).",
           ],
         },
         {
