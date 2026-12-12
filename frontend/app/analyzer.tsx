@@ -12,6 +12,7 @@ import {
   type Usage,
 } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
+import Turnstile, { HAS_BOT_CHECK } from "./turnstile";
 
 const ACCEPT = ".pdf,.docx,.txt";
 
@@ -29,6 +30,8 @@ export default function Analyzer() {
   const [loading, setLoading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [usage, setUsage] = useState<Usage | null>(null);
+  const [token, setToken] = useState("");
+  const [botCheck, setBotCheck] = useState(0);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -54,12 +57,13 @@ export default function Analyzer() {
     setAnalysis(null);
     track("analysis_started");
     try {
-      setAnalysis(await analyzeCv(file));
+      setAnalysis(await analyzeCv(file, token));
       track("analysis_completed");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
       setLoading(false);
+      setBotCheck((n) => n + 1);
       setUsage(await getUsage());
     }
   }
@@ -130,6 +134,8 @@ export default function Analyzer() {
         )}
       </label>
 
+      <Turnstile onToken={setToken} resetKey={botCheck} />
+
       {loading ? (
         <div className="progress" role="status">
           <div className="progress-bar" />
@@ -137,7 +143,7 @@ export default function Analyzer() {
         </div>
       ) : (
         <div className="actions">
-          <button className="button" disabled={!file}>
+          <button className="button" disabled={!file || (HAS_BOT_CHECK && !token)}>
             Analyze my CV
           </button>
           {usage && (
@@ -240,6 +246,8 @@ function JobOffers({
   onSearched: () => void;
 }) {
   const [location, setLocation] = useState("");
+  const [token, setToken] = useState("");
+  const [botCheck, setBotCheck] = useState(0);
   const [offers, setOffers] = useState<JobOffer[] | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -250,11 +258,12 @@ function JobOffers({
     setError("");
     setOffers(null);
     try {
-      setOffers(await findJobs(file, location.trim()));
+      setOffers(await findJobs(file, location.trim(), token));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
       setLoading(false);
+      setBotCheck((n) => n + 1);
       onSearched();
     }
   }
@@ -271,10 +280,11 @@ function JobOffers({
           aria-label="Location"
           disabled={loading}
         />
-        <button className="button" disabled={loading}>
+        <button className="button" disabled={loading || (HAS_BOT_CHECK && !token)}>
           Find jobs
         </button>
       </form>
+      <Turnstile onToken={setToken} resetKey={botCheck} />
       {loading && (
         <p role="status" className="usage">
           Searching the web… this can take up to two minutes.
