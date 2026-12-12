@@ -81,6 +81,16 @@ def create_app(
             )
         return {"offers": [asdict(o) for o in offers]}
 
+    default_openapi = app.openapi
+
+    def openapi() -> dict:
+        """The schema without the internal bot-check field."""
+        if not app.openapi_schema:
+            for body in default_openapi()["components"]["schemas"].values():
+                body.get("properties", {}).pop("turnstile_token", None)
+        return app.openapi_schema
+
+    app.openapi = openapi
     app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
     return app
 

@@ -62,3 +62,7 @@ def test_fails_closed(monkeypatch):
 
     assert TurnstileBotCheck("secret").verify("tok", "1.2.3.4") is False
     assert TurnstileBotCheck("secret").verify("", "1.2.3.4") is False
+
+
+def test_token_field_is_hidden_from_the_openapi_schema(client):
+    assert "turnstile_token" not in client.get("/openapi.json").text
