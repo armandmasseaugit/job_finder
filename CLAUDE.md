@@ -36,3 +36,10 @@ LLM-powered CV analysis SaaS (pivot of the former `job_finder`, last legacy comm
 ## Working with Claude
 
 - When a task is finished and the next request is unrelated, or the conversation has grown long, remind the user to start a new session to save tokens. `CLAUDE.md` carries the context over.
+- **Do operational work yourself.** Cloud sessions have proxy-injected credentials for Vercel (`api.vercel.com`), Render (`api.render.com`) and Resend (`api.resend.com`): no key is needed, send a placeholder such as `Bearer proxy-injected`. Check and set environment variable names, trigger redeploys, verify deploys and merge green PRs without handing these steps to the user. Only hand over what needs the user personally: creating accounts, legal or company formalities, payment settings, and dashboards with no API access here (Supabase, Cloudflare, Google Cloud, Stripe).
+- **Never read, print or commit secret values.** List environment variables by name only.
+- **Infrastructure:**
+  - Front end: Vercel project `job-finder` (`prj_t5kNAYEWShuLt2Lvhr7Tpms58mD0`, team `team_FXvgOEjVVEhRNCsnXcOtNaNq`), production domain `redpencv.com`. The Hobby plan has no custom events in Web Analytics: `track()` events are not recorded.
+  - API: Render service `cv-analyzer` (`srv-dc9bqvdg1s2s73avsf50`), `https://cv-analyzer-pduh.onrender.com`. Saving environment variables on Render does not always redeploy: trigger a deploy after changing them.
+  - Email: Resend, sending domain `redpencv.com`, used as custom SMTP by Supabase Auth.
+  - `redpencv.com` is not reachable from cloud sessions; test the API on its Render URL instead.
