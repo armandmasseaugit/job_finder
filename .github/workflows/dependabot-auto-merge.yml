@@ -14,7 +14,8 @@ jobs:
       - id: metadata
         uses: dependabot/fetch-metadata@v2
       # Major updates stay manual. GitHub merges the others once the required checks pass.
-      - if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+      # Grouped PRs bundle several updates: check each one, not only the summary.
+      - if: ${{ !contains(steps.metadata.outputs.updated-dependencies-json, 'semver-major') }}
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
