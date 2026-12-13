@@ -98,7 +98,7 @@ const post: Post = {
         {
           heading: "Find the keywords in the job ad",
           blocks: [
-            "Paste the job ad into a document and highlight three things: the exact job title, the hard skills and tools (\"Salesforce\", \"SQL\", \"IFRS\", \"CSCS card\"), and the skills it repeats more than once. Those repeated terms are usually what the recruiter will search for. Then check each one against your CV: if you have the skill, does the word appear, in the same form?",
+            "Paste the job ad into a document and highlight three things: the exact job title, the hard skills and tools (\"Salesforce\", \"SQL\", \"IFRS\", \"CSCS card\"), and the skills it repeats more than once. Those repeated terms are usually what the recruiter will search for. Then check each one against your CV: if you have the skill, does the word appear, in the same form? Our guide to [tailoring your CV to a job description](/blog/tailor-cv-to-job-description) walks through a full example.",
           ],
         },
         {
