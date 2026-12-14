@@ -9,6 +9,7 @@ import coverLetter from "@/content/blog/how-to-write-a-cover-letter";
 import tellMe from "@/content/blog/tell-me-about-yourself";
 import careerChange from "@/content/blog/career-change-cv";
 import tailorCv from "@/content/blog/tailor-cv-to-job-description";
+import weakness from "@/content/blog/greatest-weakness-interview";
 import cvLength from "@/content/blog/how-long-should-a-cv-be";
 import cvSummary from "@/content/blog/how-to-write-a-cv-summary";
 
@@ -34,7 +35,7 @@ export type Post = {
 };
 
 // Newest first.
-export const POSTS: Post[] = [tailorCv, careerChange, tellMe, coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
+export const POSTS: Post[] = [weakness, tailorCv, careerChange, tellMe, coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
 
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);

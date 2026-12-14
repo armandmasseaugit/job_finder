@@ -120,6 +120,7 @@ const post: Post = {
             "\"Walk me through your CV\": use the same answer, but follow your CV's order a little more closely and expect follow-up questions on each role.",
             "\"Tell me something that's not on your CV\": pick one story that shows a quality the job needs, such as a side project or a volunteer role.",
             "\"How would you describe yourself?\": give two or three qualities, each with a one-sentence example.",
+            "\"What is your greatest weakness?\": a different question, often asked next. See [how to answer it](/blog/greatest-weakness-interview).",
             "Phone or video interviews: keep it closer to one minute, since there are fewer visual cues to tell you when to stop.",
           ],
         },
