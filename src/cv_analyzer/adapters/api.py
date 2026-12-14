@@ -86,11 +86,14 @@ def create_app(
 
 
 def client_ip(request: Request) -> str:
-    """The visitor's IP behind a reverse proxy such as Render's.
+    """The visitor's IP behind Render, which sits behind Cloudflare.
 
-    The proxy appends the address it received the request from to
-    X-Forwarded-For, so the last entry is the only one a client cannot forge.
+    Cloudflare always overwrites CF-Connecting-IP with the real client address.
+    Without it, fall back to the last X-Forwarded-For entry, the only one a
+    client cannot forge (behind Cloudflare it is an edge IP that changes).
     """
+    if cloudflare_ip := request.headers.get("cf-connecting-ip", "").strip():
+        return cloudflare_ip
     forwarded = request.headers.get("x-forwarded-for", "")
     if last := forwarded.rsplit(",", 1)[-1].strip():
         return last

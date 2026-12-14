@@ -83,6 +83,19 @@ def test_uses_client_ip_as_user_id(client, quota, forwarded, expected):
     assert quota.consumed == [expected]
 
 
+def test_prefers_the_cloudflare_client_ip_over_the_changing_edge_ip(client, quota):
+    headers = {
+        "CF-Connecting-IP": "198.51.100.9",
+        "X-Forwarded-For": "198.51.100.9, 172.70.1.1",
+    }
+
+    client.post(
+        "/api/analyze", files={"file": ("cv.txt", CV_TEXT.encode())}, headers=headers
+    )
+
+    assert quota.consumed == ["198.51.100.9"]
+
+
 def test_health(client):
     response = client.get("/health")
 
