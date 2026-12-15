@@ -11,6 +11,7 @@ from cv_analyzer.adapters.api import create_app
 from cv_analyzer.adapters.claude import ClaudeCVAnalyzer
 from cv_analyzer.adapters.claude_jobs import ClaudeJobSearch
 from cv_analyzer.adapters.extraction import FileTextExtractor
+from cv_analyzer.adapters.pg_quota import PostgresQuota
 from cv_analyzer.adapters.quota import DailyQuota
 from cv_analyzer.adapters.turnstile import TurnstileBotCheck
 from cv_analyzer.domain.service import CVAnalysisService
@@ -18,15 +19,21 @@ from cv_analyzer.domain.service import CVAnalysisService
 client = anthropic.Anthropic()
 analysis_model = os.environ["ANALYSIS_MODEL"]
 jobs_model = os.environ["JOBS_MODEL"]
+per_user = int(os.environ.get("DAILY_LIMIT_PER_USER", "10"))
+total = int(os.environ.get("DAILY_LIMIT_TOTAL", "300"))
+# Postgres URL for a quota that survives restarts. Unset: in-memory quota.
+database_url = os.environ.get("DATABASE_URL")
+quota = (
+    PostgresQuota(database_url, per_user, total)
+    if database_url
+    else DailyQuota(per_user, total)
+)
 service = CVAnalysisService(
     FileTextExtractor(),
     ClaudeCVAnalyzer(client, model=analysis_model),
     ClaudeJobSearch(client, model=jobs_model),
     # Each request calls Claude: cap the daily spend per visitor and overall.
-    DailyQuota(
-        per_user=int(os.environ.get("DAILY_LIMIT_PER_USER", "10")),
-        total=int(os.environ.get("DAILY_LIMIT_TOTAL", "300")),
-    ),
+    quota,
 )
 # Comma-separated front-end origins allowed to call the API, e.g.
 # "https://cv-analyzer.example.com". Unset: same-origin only.

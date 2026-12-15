@@ -61,6 +61,7 @@ src/cv_analyzer/
     claude.py        # analysis with Claude (structured JSON output)
     claude_jobs.py   # job search with Claude + web search
     quota.py         # in-memory daily usage limits
+    pg_quota.py      # Postgres daily usage limits (when DATABASE_URL is set)
     api.py           # FastAPI API + static front end
     static/          # front end (single page)
   main.py            # wires adapters into the domain
