@@ -22,11 +22,15 @@ class PostgresQuota:
         self._url = database_url
         self._per_user = per_user
         self._total = total
-        with psycopg.connect(database_url) as conn:
+        with psycopg.connect(
+            database_url, prepare_threshold=None, connect_timeout=5
+        ) as conn:
             conn.execute(_SCHEMA)
 
     def consume(self, user_id: str) -> None:
-        with psycopg.connect(self._url) as conn:
+        with psycopg.connect(
+            self._url, prepare_threshold=None, connect_timeout=5
+        ) as conn:
             # Serialise concurrent checks so the limits cannot be overshot.
             conn.execute("SELECT pg_advisory_xact_lock(1)")
             total, used = conn.execute(
@@ -52,7 +56,9 @@ class PostgresQuota:
             )
 
     def usage(self, user_id: str) -> Usage:
-        with psycopg.connect(self._url) as conn:
+        with psycopg.connect(
+            self._url, prepare_threshold=None, connect_timeout=5
+        ) as conn:
             row = conn.execute(
                 "SELECT count FROM quota_usage "
                 "WHERE day = (now() AT TIME ZONE 'utc')::date AND user_id = %s",
