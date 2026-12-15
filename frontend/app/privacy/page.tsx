@@ -54,8 +54,9 @@ export default function PrivacyPage() {
             <ul>
               <li>
                 A daily usage counter tied to your IP address, to enforce the
-                free daily limit. It is kept in memory, reset every day and on
-                every restart.
+                free daily limit. It is stored in a database so that it
+                survives restarts, and it holds only the IP address, the day
+                and the number of requests, never your CV.
               </li>
               <li>
                 Server error logs, which record the type of the error and not
