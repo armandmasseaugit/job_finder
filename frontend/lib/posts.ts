@@ -13,6 +13,7 @@ import weakness from "@/content/blog/greatest-weakness-interview";
 import cvLength from "@/content/blog/how-long-should-a-cv-be";
 import cvSummary from "@/content/blog/how-to-write-a-cv-summary";
 import noExperience from "@/content/blog/cv-with-no-experience";
+import skills from "@/content/blog/skills-to-put-on-cv";
 
 // A paragraph may contain inline links written as [text](/path or https://...).
 export type Block =
@@ -36,7 +37,7 @@ export type Post = {
 };
 
 // Newest first.
-export const POSTS: Post[] = [noExperience, weakness, tailorCv, careerChange, tellMe, coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
+export const POSTS: Post[] = [skills, noExperience, weakness, tailorCv, careerChange, tellMe, coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
 
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
