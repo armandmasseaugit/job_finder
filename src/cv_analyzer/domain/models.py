@@ -64,3 +64,7 @@ class AnalysisFailedError(Exception):
 
 class JobSearchFailedError(Exception):
     """The job search could not produce results (system error)."""
+
+
+class AuthUnavailableError(Exception):
+    """The sign-in service could not be reached to check an access token."""
