@@ -13,6 +13,7 @@ from cv_analyzer.adapters.claude_jobs import ClaudeJobSearch
 from cv_analyzer.adapters.extraction import FileTextExtractor
 from cv_analyzer.adapters.pg_quota import PostgresQuota
 from cv_analyzer.adapters.quota import DailyQuota
+from cv_analyzer.adapters.supabase_auth import SupabaseTokenVerifier
 from cv_analyzer.adapters.turnstile import TurnstileBotCheck
 from cv_analyzer.domain.service import CVAnalysisService
 
@@ -44,8 +45,11 @@ allowed_origins = [
 ]
 # Cloudflare Turnstile secret key. Unset: no bot check.
 turnstile_secret = os.environ.get("TURNSTILE_SECRET_KEY")
+# Supabase project URL, to verify sign-in tokens. Unset: nobody can sign in.
+supabase_url = os.environ.get("SUPABASE_URL")
 app = create_app(
     service,
     allowed_origins,
     TurnstileBotCheck(turnstile_secret) if turnstile_secret else None,
+    SupabaseTokenVerifier(supabase_url) if supabase_url else None,
 )

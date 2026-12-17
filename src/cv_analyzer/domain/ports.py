@@ -43,3 +43,9 @@ class BotCheck(Protocol):
     def verify(self, token: str, client_ip: str) -> bool:
         """Return whether `token` proves the request comes from a human."""
         ...
+
+
+class TokenVerifier(Protocol):
+    def verify(self, token: str) -> str | None:
+        """Return the user id `token` proves, or None if it is not valid."""
+        ...

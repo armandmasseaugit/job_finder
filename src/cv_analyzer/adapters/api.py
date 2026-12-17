@@ -17,7 +17,7 @@ from cv_analyzer.domain.models import (
     UnreadableCVError,
     UnsupportedFormatError,
 )
-from cv_analyzer.domain.ports import BotCheck
+from cv_analyzer.domain.ports import BotCheck, TokenVerifier
 from cv_analyzer.domain.service import CVAnalysisService
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
@@ -28,10 +28,12 @@ def create_app(
     service: CVAnalysisService,
     allowed_origins: Sequence[str] = (),
     bot_check: BotCheck | None = None,
+    token_verifier: TokenVerifier | None = None,
 ) -> FastAPI:
     """Build the app. `allowed_origins` lists the front ends that may call the
     API from a browser (CORS); empty means same-origin only. With a `bot_check`,
-    the paid endpoints require a valid `turnstile_token` form field."""
+    the paid endpoints require a valid `turnstile_token` form field. With a
+    `token_verifier`, a request may carry a Bearer access token to sign in."""
     app = FastAPI(title="Red Pen")
     if allowed_origins:
         app.add_middleware(
@@ -45,6 +47,22 @@ def create_app(
     @app.get("/health")
     def health() -> dict:
         return {"status": "ok"}
+
+    @app.get("/api/me")
+    def me(request: Request) -> dict:
+        return {"user_id": current_user(request)}
+
+    def current_user(request: Request) -> str | None:
+        """The signed-in user id, or None for an anonymous visitor.
+
+        Raise 401 if a token is sent but is not valid.
+        """
+        scheme, _, token = request.headers.get("authorization", "").partition(" ")
+        if not token_verifier or scheme.lower() != "bearer":
+            return None
+        if not (user_id := token_verifier.verify(token.strip())):
+            raise HTTPException(401, "Invalid or expired session. Sign in again.")
+        return user_id
 
     @app.get("/api/usage")
     def usage(request: Request) -> dict:
