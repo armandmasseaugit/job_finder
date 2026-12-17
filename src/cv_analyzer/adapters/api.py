@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from cv_analyzer.domain.models import (
     AnalysisFailedError,
+    AuthUnavailableError,
     JobSearchFailedError,
     QuotaExceededError,
     UnreadableCVError,
@@ -60,7 +61,11 @@ def create_app(
         scheme, _, token = request.headers.get("authorization", "").partition(" ")
         if not token_verifier or scheme.lower() != "bearer":
             return None
-        if not (user_id := token_verifier.verify(token.strip())):
+        try:
+            user_id = token_verifier.verify(token.strip())
+        except AuthUnavailableError as e:
+            raise HTTPException(503, str(e)) from e
+        if not user_id:
             raise HTTPException(401, "Invalid or expired session. Sign in again.")
         return user_id
 

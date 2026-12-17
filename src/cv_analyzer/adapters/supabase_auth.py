@@ -4,6 +4,8 @@ import logging
 
 import jwt
 
+from cv_analyzer.domain.models import AuthUnavailableError
+
 logger = logging.getLogger(__name__)
 
 
@@ -25,6 +27,10 @@ class SupabaseTokenVerifier:
                 issuer=self._issuer,
                 options={"require": ["exp", "sub"]},
             )
+        except (jwt.PyJWKClientConnectionError, ValueError) as e:
+            # Not the user's fault: do not report it as a bad token.
+            logger.warning("Cannot fetch the Supabase signing keys: %r", e)
+            raise AuthUnavailableError("Sign-in is unavailable.") from e
         except jwt.PyJWTError as e:
             logger.info("Rejected access token: %r", e)
             return None

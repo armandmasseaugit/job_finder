@@ -47,5 +47,8 @@ class BotCheck(Protocol):
 
 class TokenVerifier(Protocol):
     def verify(self, token: str) -> str | None:
-        """Return the user id `token` proves, or None if it is not valid."""
+        """Return the user id `token` proves, or None if it is not valid.
+
+        Raise AuthUnavailableError if the token cannot be checked.
+        """
         ...
