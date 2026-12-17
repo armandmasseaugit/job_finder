@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import Analyzer from "./analyzer";
+import SignIn from "./sign-in";
 
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
@@ -41,6 +42,7 @@ export default function Home() {
           Red<span className="wordmark-mark">/</span>Pen
         </Link>
         <span className="masthead-note">Free · no account needed</span>
+        <SignIn />
       </header>
 
       <main className="page">
