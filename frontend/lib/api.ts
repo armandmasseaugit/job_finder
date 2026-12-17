@@ -1,3 +1,5 @@
+import { authHeaders } from "./auth";
+
 // Trailing slashes are dropped so paths never start with "//".
 const API_URL = (
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"
@@ -25,7 +27,10 @@ export type Usage = { limit: number; remaining: number };
 /** The caller's free allowance for today, or null if the server is unreachable. */
 export async function getUsage(): Promise<Usage | null> {
   try {
-    const response = await fetch(`${API_URL}/api/usage`, { cache: "no-store" });
+    const response = await fetch(`${API_URL}/api/usage`, {
+      cache: "no-store",
+      headers: await authHeaders(),
+    });
     return response.ok ? ((await response.json()) as Usage) : null;
   } catch {
     return null;
@@ -41,7 +46,11 @@ export async function analyzeCv(
   body.append("turnstile_token", turnstileToken);
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/api/analyze`, { method: "POST", body });
+    response = await fetch(`${API_URL}/api/analyze`, {
+      method: "POST",
+      body,
+      headers: await authHeaders(),
+    });
   } catch {
     throw new Error("Could not reach the server. Please try again.");
   }
@@ -65,7 +74,11 @@ export async function findJobs(
   body.append("location", location);
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/api/jobs`, { method: "POST", body });
+    response = await fetch(`${API_URL}/api/jobs`, {
+      method: "POST",
+      body,
+      headers: await authHeaders(),
+    });
   } catch {
     throw new Error("Could not reach the server. Please try again.");
   }

@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "@vercel/analytics": "^2.0.1",
     "next": "16.5.0",
     "react": "19.3.1",
