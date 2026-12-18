@@ -2,9 +2,7 @@
 
 from cv_analyzer.domain.models import (
     Analysis,
-    AnalysisFailedError,
     JobOffer,
-    JobSearchFailedError,
     UnreadableCVError,
     Usage,
 )
@@ -45,7 +43,7 @@ class CVAnalysisService:
         paid = self._charge(user_id, account_id)
         try:
             return self._analyzer.analyze(text)
-        except AnalysisFailedError:
+        except Exception:
             self._refund(account_id, paid)
             raise
 
@@ -61,7 +59,7 @@ class CVAnalysisService:
         paid = self._charge(user_id, account_id)
         try:
             return self._job_search.search(text, location.strip())
-        except JobSearchFailedError:
+        except Exception:
             self._refund(account_id, paid)
             raise
 
