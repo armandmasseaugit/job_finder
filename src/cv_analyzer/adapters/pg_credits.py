@@ -13,6 +13,12 @@ CREATE TABLE IF NOT EXISTS credit_movement (
     delta integer NOT NULL,
     reason text NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS credit_purchase (
+    reference text PRIMARY KEY,
+    user_id text NOT NULL,
+    amount integer NOT NULL CHECK (amount > 0),
+    created_at timestamptz NOT NULL DEFAULT now()
 )
 """
 
@@ -38,6 +44,32 @@ class PostgresCreditLedger:
                 (user_id, amount),
             )
             self._record(conn, user_id, amount, reason)
+
+    def grant_purchase(self, user_id: str, amount: int, reference: str) -> bool:
+        """Give `amount` credits for a payment, once per payment `reference`.
+
+        Return False, changing nothing, if that reference was already granted
+        (a payment webhook is delivered at least once).
+        """
+        if amount <= 0:
+            raise ValueError(f"amount must be positive, got {amount}")
+        with self._connect() as conn:
+            inserted = conn.execute(
+                "INSERT INTO credit_purchase (reference, user_id, amount) "
+                "VALUES (%s, %s, %s) ON CONFLICT (reference) DO NOTHING "
+                "RETURNING reference",
+                (reference, user_id, amount),
+            ).fetchone()
+            if inserted is None:
+                return False
+            conn.execute(
+                "INSERT INTO credit_balance (user_id, balance) VALUES (%s, %s) "
+                "ON CONFLICT (user_id) DO UPDATE "
+                "SET balance = credit_balance.balance + EXCLUDED.balance",
+                (user_id, amount),
+            )
+            self._record(conn, user_id, amount, "purchase")
+            return True
 
     def spend(self, user_id: str) -> bool:
         with self._connect() as conn:

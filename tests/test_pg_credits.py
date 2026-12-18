@@ -14,7 +14,7 @@ pytestmark = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL is not set")
 def ledger():
     ledger = PostgresCreditLedger(URL)
     with psycopg.connect(URL) as conn:
-        conn.execute("TRUNCATE credit_balance, credit_movement")
+        conn.execute("TRUNCATE credit_balance, credit_movement, credit_purchase")
     return ledger
 
 
@@ -43,3 +43,21 @@ def test_parallel_spends_never_go_below_zero(ledger):
 def test_rejects_a_non_positive_amount(ledger):
     with pytest.raises(ValueError):
         ledger.add("a", 0, "purchase")
+
+
+def test_a_purchase_is_granted_once_per_reference(ledger):
+    assert ledger.grant_purchase("a", 10, "cs_1")
+    assert not ledger.grant_purchase("a", 10, "cs_1")
+    assert ledger.grant_purchase("a", 10, "cs_2")
+
+    assert ledger.balance("a") == 20
+
+
+def test_parallel_deliveries_of_one_payment_grant_it_once(ledger):
+    with ThreadPoolExecutor(8) as pool:
+        results = list(
+            pool.map(lambda _: ledger.grant_purchase("a", 10, "cs_1"), range(8))
+        )
+
+    assert results.count(True) == 1
+    assert ledger.balance("a") == 10
