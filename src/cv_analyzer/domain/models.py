@@ -69,3 +69,7 @@ class JobSearchFailedError(Exception):
 
 class AuthUnavailableError(Exception):
     """The sign-in service could not be reached to check an access token."""
+
+
+class CheckoutFailedError(Exception):
+    """The payment provider could not create a checkout session."""

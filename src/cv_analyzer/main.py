@@ -14,6 +14,7 @@ from cv_analyzer.adapters.extraction import FileTextExtractor
 from cv_analyzer.adapters.pg_credits import PostgresCreditLedger
 from cv_analyzer.adapters.pg_quota import PostgresQuota
 from cv_analyzer.adapters.quota import DailyQuota
+from cv_analyzer.adapters.stripe_checkout import StripeCheckout
 from cv_analyzer.adapters.supabase_auth import SupabaseTokenVerifier
 from cv_analyzer.adapters.turnstile import TurnstileBotCheck
 from cv_analyzer.domain.service import CVAnalysisService
@@ -49,6 +50,9 @@ allowed_origins = [
 turnstile_secret = os.environ.get("TURNSTILE_SECRET_KEY")
 # Supabase project URL, to verify sign-in tokens. Unset: nobody can sign in.
 supabase_url = os.environ.get("SUPABASE_URL")
+# Stripe secret key and the front-end URL to come back to. Unset: no purchases.
+stripe_key = os.environ.get("STRIPE_SECRET_KEY")
+site_url = os.environ.get("SITE_URL")
 app = create_app(
     service,
     allowed_origins,
@@ -56,4 +60,5 @@ app = create_app(
     SupabaseTokenVerifier(supabase_url) if supabase_url else None,
     # Stripe webhook signing secret. Unset: no webhook endpoint.
     os.environ.get("STRIPE_WEBHOOK_SECRET"),
+    StripeCheckout(stripe_key, site_url) if stripe_key and site_url else None,
 )
