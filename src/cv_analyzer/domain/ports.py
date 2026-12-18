@@ -62,6 +62,10 @@ class CreditLedger(Protocol):
         """
         ...
 
+    def refund(self, user_id: str) -> None:
+        """Give one credit back to `user_id`, after a failed request."""
+        ...
+
     def balance(self, user_id: str) -> int:
         """Return how many credits `user_id` has."""
         ...

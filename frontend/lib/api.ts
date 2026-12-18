@@ -22,9 +22,9 @@ export type JobOffer = {
   fit: string;
 };
 
-export type Usage = { limit: number; remaining: number };
+export type Usage = { limit: number; remaining: number; credits: number };
 
-/** The caller's free allowance for today, or null if the server is unreachable. */
+/** The caller's free allowance for today and paid credits, or null if the server is unreachable. */
 export async function getUsage(): Promise<Usage | null> {
   try {
     const response = await fetch(`${API_URL}/api/usage`, {

@@ -11,6 +11,7 @@ from cv_analyzer.adapters.api import create_app
 from cv_analyzer.adapters.claude import ClaudeCVAnalyzer
 from cv_analyzer.adapters.claude_jobs import ClaudeJobSearch
 from cv_analyzer.adapters.extraction import FileTextExtractor
+from cv_analyzer.adapters.pg_credits import PostgresCreditLedger
 from cv_analyzer.adapters.pg_quota import PostgresQuota
 from cv_analyzer.adapters.quota import DailyQuota
 from cv_analyzer.adapters.supabase_auth import SupabaseTokenVerifier
@@ -35,6 +36,7 @@ service = CVAnalysisService(
     ClaudeJobSearch(client, model=jobs_model),
     # Each request calls Claude: cap the daily spend per visitor and overall.
     quota,
+    PostgresCreditLedger(database_url) if database_url else None,
 )
 # Comma-separated front-end origins allowed to call the API, e.g.
 # "https://cv-analyzer.example.com". Unset: same-origin only.

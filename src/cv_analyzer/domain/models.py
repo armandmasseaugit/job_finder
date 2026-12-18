@@ -48,10 +48,11 @@ class UnreadableCVError(CVError):
 
 @dataclass(frozen=True)
 class Usage:
-    """A user's daily allowance: how many requests are allowed and left."""
+    """A user's daily allowance (requests allowed and left) and paid credits."""
 
     limit: int
     remaining: int
+    credits: int = 0
 
 
 class QuotaExceededError(Exception):
