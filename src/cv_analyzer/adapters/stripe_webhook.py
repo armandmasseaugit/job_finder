@@ -10,6 +10,13 @@ from dataclasses import dataclass
 TOLERANCE_SECONDS = 300
 
 
+# A delayed payment method (e.g. SEPA debit) is confirmed by the second event.
+PAID_EVENTS = (
+    "checkout.session.completed",
+    "checkout.session.async_payment_succeeded",
+)
+
+
 class InvalidWebhookError(Exception):
     """The payload is not a genuine, well-formed Stripe event."""
 
@@ -24,7 +31,7 @@ class Purchase:
 def read_purchase(
     payload: bytes, signature_header: str, secret: str, now: float | None = None
 ) -> Purchase | None:
-    """Return the paid purchase in a `checkout.session.completed` event.
+    """Return the paid purchase in a checkout session event.
 
     Return None for any other event, or a session that is not paid yet.
     Raise InvalidWebhookError if the signature or the payload is invalid.
@@ -32,7 +39,7 @@ def read_purchase(
     _check_signature(payload, signature_header, secret, now)
     try:
         event = json.loads(payload)
-        if event["type"] != "checkout.session.completed":
+        if event["type"] not in PAID_EVENTS:
             return None
         session = event["data"]["object"]
         if session["payment_status"] != "paid":
@@ -53,7 +60,11 @@ def _check_signature(
     parts = [p.partition("=") for p in header.split(",")]
     timestamps = [v for k, _, v in parts if k.strip() == "t"]
     signatures = [v for k, _, v in parts if k.strip() == "v1"]
-    if len(timestamps) != 1 or not timestamps[0].isdigit() or not signatures:
+    if (
+        len(timestamps) != 1
+        or not (timestamps[0].isascii() and timestamps[0].isdigit())
+        or not signatures
+    ):
         raise InvalidWebhookError("Invalid Stripe signature header.")
     timestamp = timestamps[0]
     if abs((time.time() if now is None else now) - int(timestamp)) > TOLERANCE_SECONDS:

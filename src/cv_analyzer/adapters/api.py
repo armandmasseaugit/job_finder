@@ -9,6 +9,7 @@ from typing import Annotated
 from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 
 from cv_analyzer.adapters.stripe_webhook import InvalidWebhookError, read_purchase
 from cv_analyzer.domain.models import (
@@ -90,8 +91,11 @@ def create_app(
             except InvalidWebhookError as e:
                 raise HTTPException(400, str(e)) from e
             if purchase:
-                service.grant_purchase(
-                    purchase.user_id, purchase.credits, purchase.reference
+                await run_in_threadpool(
+                    service.grant_purchase,
+                    purchase.user_id,
+                    purchase.credits,
+                    purchase.reference,
                 )
             return {"received": True}
 
