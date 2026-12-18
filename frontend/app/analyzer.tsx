@@ -79,7 +79,7 @@ export default function Analyzer() {
     );
   }
 
-  if (usage?.remaining === 0 && !loading) {
+  if (usage?.remaining === 0 && usage.credits === 0 && !loading) {
     return (
       <section className="panel limit" aria-live="polite">
         <p className="eyebrow">Daily limit reached</p>
@@ -149,6 +149,7 @@ export default function Analyzer() {
           {usage && (
             <span className="usage">
               {usage.remaining} of {usage.limit} free analyses left today
+              {usage.credits > 0 && ` · ${usage.credits} credits`}
             </span>
           )}
         </div>

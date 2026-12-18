@@ -157,5 +157,10 @@ def test_returns_usage_of_the_caller(client):
     assert client.get("/api/usage", headers=headers).json() == {
         "limit": 3,
         "remaining": 2,
+        "credits": 0,
     }
-    assert client.get("/api/usage").json() == {"limit": 3, "remaining": 3}
+    assert client.get("/api/usage").json() == {
+        "limit": 3,
+        "remaining": 3,
+        "credits": 0,
+    }

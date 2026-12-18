@@ -71,7 +71,7 @@ def create_app(
 
     @app.get("/api/usage")
     def usage(request: Request) -> dict:
-        return asdict(service.usage(client_ip(request)))
+        return asdict(service.usage(client_ip(request), current_user(request)))
 
     def require_human(request: Request, token: str) -> None:
         if bot_check and not bot_check.verify(token, client_ip(request)):
@@ -84,9 +84,10 @@ def create_app(
         turnstile_token: Annotated[str, Form(max_length=2048)] = "",
     ) -> dict:
         require_human(request, turnstile_token)
+        account_id = current_user(request)
         with _http_errors():
             analysis = service.analyze(
-                _read(file), file.filename or "", client_ip(request)
+                _read(file), file.filename or "", client_ip(request), account_id
             )
         return asdict(analysis)
 
@@ -98,9 +99,14 @@ def create_app(
         turnstile_token: Annotated[str, Form(max_length=2048)] = "",
     ) -> dict:
         require_human(request, turnstile_token)
+        account_id = current_user(request)
         with _http_errors():
             offers = service.find_jobs(
-                _read(file), file.filename or "", client_ip(request), location
+                _read(file),
+                file.filename or "",
+                client_ip(request),
+                location,
+                account_id,
             )
         return {"offers": [asdict(o) for o in offers]}
 

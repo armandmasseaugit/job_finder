@@ -52,6 +52,9 @@ class PostgresCreditLedger:
             self._record(conn, user_id, -1, "spend")
             return True
 
+    def refund(self, user_id: str) -> None:
+        self.add(user_id, 1, "refund")
+
     def balance(self, user_id: str) -> int:
         with self._connect() as conn:
             row = conn.execute(
