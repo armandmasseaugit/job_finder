@@ -15,12 +15,13 @@ from cv_analyzer.adapters.stripe_webhook import InvalidWebhookError, read_purcha
 from cv_analyzer.domain.models import (
     AnalysisFailedError,
     AuthUnavailableError,
+    CheckoutFailedError,
     JobSearchFailedError,
     QuotaExceededError,
     UnreadableCVError,
     UnsupportedFormatError,
 )
-from cv_analyzer.domain.ports import BotCheck, TokenVerifier
+from cv_analyzer.domain.ports import BotCheck, PaymentGateway, TokenVerifier
 from cv_analyzer.domain.service import CVAnalysisService
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
@@ -33,13 +34,15 @@ def create_app(
     bot_check: BotCheck | None = None,
     token_verifier: TokenVerifier | None = None,
     stripe_webhook_secret: str | None = None,
+    payment_gateway: PaymentGateway | None = None,
 ) -> FastAPI:
     """Build the app. `allowed_origins` lists the front ends that may call the
     API from a browser (CORS); empty means same-origin only. With a `bot_check`,
     the paid endpoints require a valid `turnstile_token` form field. With a
     `token_verifier`, a request may carry a Bearer access token to sign in.
     With a `stripe_webhook_secret`, Stripe payments add credits through
-    `POST /api/stripe/webhook`."""
+    `POST /api/stripe/webhook`. With a `payment_gateway`, a signed-in user
+    starts a purchase with `POST /api/checkout`."""
     app = FastAPI(title="Red Pen")
     if allowed_origins:
         app.add_middleware(
@@ -77,6 +80,18 @@ def create_app(
     @app.get("/api/usage")
     def usage(request: Request) -> dict:
         return asdict(service.usage(client_ip(request), current_user(request)))
+
+    if payment_gateway:
+
+        @app.post("/api/checkout")
+        def checkout(request: Request) -> dict:
+            user_id = current_user(request)
+            if not user_id:
+                raise HTTPException(401, "Sign in to buy credits.")
+            try:
+                return {"url": payment_gateway.checkout_url(user_id)}
+            except CheckoutFailedError as e:
+                raise HTTPException(502, str(e)) from e
 
     if stripe_webhook_secret:
 

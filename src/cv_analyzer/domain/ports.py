@@ -76,3 +76,12 @@ class CreditLedger(Protocol):
     def balance(self, user_id: str) -> int:
         """Return how many credits `user_id` has."""
         ...
+
+
+class PaymentGateway(Protocol):
+    def checkout_url(self, user_id: str) -> str:
+        """Return the page where `user_id` pays for a pack of credits.
+
+        Raise CheckoutFailedError.
+        """
+        ...
