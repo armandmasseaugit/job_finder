@@ -52,3 +52,16 @@ class TokenVerifier(Protocol):
         Raise AuthUnavailableError if the token cannot be checked.
         """
         ...
+
+
+class CreditLedger(Protocol):
+    def spend(self, user_id: str) -> bool:
+        """Atomically spend one credit of `user_id`.
+
+        Return False, spending nothing, if the balance is empty.
+        """
+        ...
+
+    def balance(self, user_id: str) -> int:
+        """Return how many credits `user_id` has."""
+        ...
