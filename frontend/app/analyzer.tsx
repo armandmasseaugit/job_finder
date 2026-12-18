@@ -7,6 +7,7 @@ import {
   analyzeCv,
   findJobs,
   getUsage,
+  startCheckout,
   type Analysis,
   type JobOffer,
   type Usage,
@@ -32,11 +33,39 @@ export default function Analyzer() {
   const [usage, setUsage] = useState<Usage | null>(null);
   const [token, setToken] = useState("");
   const [botCheck, setBotCheck] = useState(0);
+  const [payment, setPayment] = useState("");
+  const [buying, setBuying] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     getUsage().then(setUsage);
+    // Back from Stripe: the webhook may land a moment after the redirect.
+    const payment = new URLSearchParams(window.location.search).get("payment");
+    if (payment === "success" || payment === "cancelled") {
+      queueMicrotask(() => setPayment(payment));
+    }
+    if (payment !== "success") return;
+    let polls = 0;
+    const timer = setInterval(async () => {
+      const latest = await getUsage();
+      setUsage(latest);
+      if ((latest && latest.credits > 0) || ++polls >= 10) clearInterval(timer);
+    }, 3000);
+    return () => clearInterval(timer);
   }, []);
+
+  async function buy() {
+    setError("");
+    setBuying(true);
+    try {
+      window.location.assign(await startCheckout());
+    } catch (e) {
+      setBuying(false);
+      setError(
+        e instanceof Error && e.message ? e.message : "Something went wrong.",
+      );
+    }
+  }
 
   function choose(chosen: File | null) {
     setFile(chosen);
@@ -79,93 +108,125 @@ export default function Analyzer() {
     );
   }
 
+  const paymentNotice = payment && (
+    <p role="status" className="usage">
+      {payment === "success"
+        ? "Thank you! Your credits will appear in a moment."
+        : "Payment cancelled. You have not been charged."}
+    </p>
+  );
+
   if (usage?.remaining === 0 && usage.credits === 0 && !loading) {
     return (
       <section className="panel limit" aria-live="polite">
+        {paymentNotice}
         <p className="eyebrow">Daily limit reached</p>
         <h2>You have used your {usage.limit} free analyses for today.</h2>
         <p>
-          They come back tomorrow at midnight UTC. Credit packs for more reviews
-          and advanced advice are on their way.
+          They come back tomorrow at midnight UTC, or buy 10 more analyses for
+          €2.99. Sign in first so the credits stay on your account.
         </p>
+        <button
+          type="button"
+          className="button"
+          onClick={buy}
+          disabled={buying}
+        >
+          Buy 10 credits
+        </button>
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
       </section>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="panel upload">
-      <label
-        className="dropzone"
-        data-dragging={dragging || undefined}
-        data-filled={file ? true : undefined}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragging(false);
-          choose(e.dataTransfer.files?.[0] ?? null);
-        }}
-      >
-        <input
-          ref={input}
-          type="file"
-          accept={ACCEPT}
-          className="visually-hidden"
-          disabled={loading}
-          onChange={(e) => choose(e.target.files?.[0] ?? null)}
-        />
-        {file ? (
-          <>
-            <span className="file-name">{file.name}</span>
-            <span className="dropzone-hint">
-              {(file.size / 1024).toFixed(0)} KB · click to choose another file
-            </span>
-          </>
-        ) : (
-          <>
-            <span className="dropzone-title">
-              Drop your CV here, or <u>browse</u>
-            </span>
-            <span className="dropzone-hint">PDF, DOCX or TXT · up to 5 MB</span>
-          </>
-        )}
-      </label>
-
-      <Turnstile onToken={setToken} resetKey={botCheck} />
-
-      {loading ? (
-        <div className="progress" role="status">
-          <div className="progress-bar" />
-          <p>Reading your CV. This can take up to a minute.</p>
-        </div>
-      ) : (
-        <div className="actions">
-          <button className="button" disabled={!file || (HAS_BOT_CHECK && !token)}>
-            Analyze my CV
-          </button>
-          {usage && (
-            <span className="usage">
-              {usage.remaining} of {usage.limit} free analyses left today
-              {usage.credits > 0 && ` · ${usage.credits} credits`}
-            </span>
+    <>
+      {paymentNotice}
+      <form onSubmit={onSubmit} className="panel upload">
+        <label
+          className="dropzone"
+          data-dragging={dragging || undefined}
+          data-filled={file ? true : undefined}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            choose(e.dataTransfer.files?.[0] ?? null);
+          }}
+        >
+          <input
+            ref={input}
+            type="file"
+            accept={ACCEPT}
+            className="visually-hidden"
+            disabled={loading}
+            onChange={(e) => choose(e.target.files?.[0] ?? null)}
+          />
+          {file ? (
+            <>
+              <span className="file-name">{file.name}</span>
+              <span className="dropzone-hint">
+                {(file.size / 1024).toFixed(0)} KB · click to choose another
+                file
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="dropzone-title">
+                Drop your CV here, or <u>browse</u>
+              </span>
+              <span className="dropzone-hint">
+                PDF, DOCX or TXT · up to 5 MB
+              </span>
+            </>
           )}
-        </div>
-      )}
+        </label>
 
-      <p className="usage">
-        Your CV is sent to Claude to be analyzed and is not stored by the app.{" "}
-        <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
-      </p>
+        <Turnstile onToken={setToken} resetKey={botCheck} />
 
-      {error && (
-        <p role="alert" className="error">
-          {error}
+        {loading ? (
+          <div className="progress" role="status">
+            <div className="progress-bar" />
+            <p>Reading your CV. This can take up to a minute.</p>
+          </div>
+        ) : (
+          <div className="actions">
+            <button
+              className="button"
+              disabled={!file || (HAS_BOT_CHECK && !token)}
+            >
+              Analyze my CV
+            </button>
+            {usage && (
+              <span className="usage">
+                {usage.remaining} of {usage.limit} free analyses left today
+                {usage.credits > 0 && ` · ${usage.credits} credits`}
+              </span>
+            )}
+          </div>
+        )}
+
+        <p className="usage">
+          Your CV is sent to Claude to be analyzed and is not stored by the app.{" "}
+          <Link href="/privacy">Privacy</Link> ·{" "}
+          <Link href="/terms">Terms</Link>
         </p>
-      )}
-    </form>
+
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
+      </form>
+    </>
   );
 }
 
@@ -281,7 +342,10 @@ function JobOffers({
           aria-label="Location"
           disabled={loading}
         />
-        <button className="button" disabled={loading || (HAS_BOT_CHECK && !token)}>
+        <button
+          className="button"
+          disabled={loading || (HAS_BOT_CHECK && !token)}
+        >
           Find jobs
         </button>
       </form>

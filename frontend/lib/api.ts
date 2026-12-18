@@ -37,6 +37,26 @@ export async function getUsage(): Promise<Usage | null> {
   }
 }
 
+/** Start a purchase of the credit pack and return the Stripe Checkout URL. */
+export async function startCheckout(): Promise<string> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/api/checkout`, {
+      method: "POST",
+      headers: await authHeaders(),
+    });
+  } catch {
+    throw new Error("Could not reach the server. Please try again.");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || typeof data.url !== "string") {
+    throw new Error(
+      typeof data.detail === "string" ? data.detail : "Something went wrong.",
+    );
+  }
+  return data.url;
+}
+
 export async function analyzeCv(
   file: File,
   turnstileToken: string,
