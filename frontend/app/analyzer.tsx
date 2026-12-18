@@ -34,6 +34,7 @@ export default function Analyzer() {
   const [token, setToken] = useState("");
   const [botCheck, setBotCheck] = useState(0);
   const [payment, setPayment] = useState("");
+  const [buying, setBuying] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -44,15 +45,22 @@ export default function Analyzer() {
       queueMicrotask(() => setPayment(payment));
     }
     if (payment !== "success") return;
-    const timer = setTimeout(() => getUsage().then(setUsage), 4000);
-    return () => clearTimeout(timer);
+    let polls = 0;
+    const timer = setInterval(async () => {
+      const latest = await getUsage();
+      setUsage(latest);
+      if ((latest && latest.credits > 0) || ++polls >= 10) clearInterval(timer);
+    }, 3000);
+    return () => clearInterval(timer);
   }, []);
 
   async function buy() {
     setError("");
+    setBuying(true);
     try {
       window.location.assign(await startCheckout());
     } catch (e) {
+      setBuying(false);
       setError(
         e instanceof Error && e.message ? e.message : "Something went wrong.",
       );
@@ -100,32 +108,44 @@ export default function Analyzer() {
     );
   }
 
+  const paymentNotice = payment && (
+    <p role="status" className="usage">
+      {payment === "success"
+        ? "Thank you! Your credits will appear in a moment."
+        : "Payment cancelled. You have not been charged."}
+    </p>
+  );
+
   if (usage?.remaining === 0 && usage.credits === 0 && !loading) {
     return (
       <section className="panel limit" aria-live="polite">
+        {paymentNotice}
         <p className="eyebrow">Daily limit reached</p>
         <h2>You have used your {usage.limit} free analyses for today.</h2>
         <p>
           They come back tomorrow at midnight UTC, or buy 10 more analyses for
           €2.99. Sign in first so the credits stay on your account.
         </p>
-        <button type="button" className="button" onClick={buy}>
+        <button
+          type="button"
+          className="button"
+          onClick={buy}
+          disabled={buying}
+        >
           Buy 10 credits
         </button>
-        {error && <p role="alert">{error}</p>}
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
       </section>
     );
   }
 
   return (
     <>
-      {payment && (
-        <p role="status" className="usage">
-          {payment === "success"
-            ? "Thank you! Your credits will appear in a moment."
-            : "Payment cancelled. You have not been charged."}
-        </p>
-      )}
+      {paymentNotice}
       <form onSubmit={onSubmit} className="panel upload">
         <label
           className="dropzone"
