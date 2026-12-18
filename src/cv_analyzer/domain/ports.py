@@ -62,6 +62,13 @@ class CreditLedger(Protocol):
         """
         ...
 
+    def grant_purchase(self, user_id: str, amount: int, reference: str) -> bool:
+        """Give `user_id` `amount` credits for the payment `reference`, once.
+
+        Return False, giving nothing, if that payment was already granted.
+        """
+        ...
+
     def refund(self, user_id: str) -> None:
         """Give one credit back to `user_id`, after a failed request."""
         ...
