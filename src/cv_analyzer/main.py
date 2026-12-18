@@ -54,4 +54,6 @@ app = create_app(
     allowed_origins,
     TurnstileBotCheck(turnstile_secret) if turnstile_secret else None,
     SupabaseTokenVerifier(supabase_url) if supabase_url else None,
+    # Stripe webhook signing secret. Unset: no webhook endpoint.
+    os.environ.get("STRIPE_WEBHOOK_SECRET"),
 )

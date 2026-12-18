@@ -98,3 +98,12 @@ class CVAnalysisService:
                 "This file is too long for a CV. Upload a CV of a few pages."
             )
         return text
+
+    def grant_purchase(self, user_id: str, amount: int, reference: str) -> bool:
+        """Give a buyer the credits of payment `reference`, once.
+
+        Return False if that payment was already granted.
+        """
+        if not self._credits:
+            raise RuntimeError("Credits are not configured.")
+        return self._credits.grant_purchase(user_id, amount, reference)

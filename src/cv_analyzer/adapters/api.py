@@ -9,7 +9,9 @@ from typing import Annotated
 from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 
+from cv_analyzer.adapters.stripe_webhook import InvalidWebhookError, read_purchase
 from cv_analyzer.domain.models import (
     AnalysisFailedError,
     AuthUnavailableError,
@@ -30,11 +32,14 @@ def create_app(
     allowed_origins: Sequence[str] = (),
     bot_check: BotCheck | None = None,
     token_verifier: TokenVerifier | None = None,
+    stripe_webhook_secret: str | None = None,
 ) -> FastAPI:
     """Build the app. `allowed_origins` lists the front ends that may call the
     API from a browser (CORS); empty means same-origin only. With a `bot_check`,
     the paid endpoints require a valid `turnstile_token` form field. With a
-    `token_verifier`, a request may carry a Bearer access token to sign in."""
+    `token_verifier`, a request may carry a Bearer access token to sign in.
+    With a `stripe_webhook_secret`, Stripe payments add credits through
+    `POST /api/stripe/webhook`."""
     app = FastAPI(title="Red Pen")
     if allowed_origins:
         app.add_middleware(
@@ -72,6 +77,27 @@ def create_app(
     @app.get("/api/usage")
     def usage(request: Request) -> dict:
         return asdict(service.usage(client_ip(request), current_user(request)))
+
+    if stripe_webhook_secret:
+
+        @app.post("/api/stripe/webhook")
+        async def stripe_webhook(request: Request) -> dict:
+            try:
+                purchase = read_purchase(
+                    await request.body(),
+                    request.headers.get("stripe-signature", ""),
+                    stripe_webhook_secret,
+                )
+            except InvalidWebhookError as e:
+                raise HTTPException(400, str(e)) from e
+            if purchase:
+                await run_in_threadpool(
+                    service.grant_purchase,
+                    purchase.user_id,
+                    purchase.credits,
+                    purchase.reference,
+                )
+            return {"received": True}
 
     def require_human(request: Request, token: str) -> None:
         if bot_check and not bot_check.verify(token, client_ip(request)):
