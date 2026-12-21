@@ -18,6 +18,7 @@ import starMethod from "@/content/blog/star-method-interview";
 import interviewQuestions from "@/content/blog/questions-to-ask-at-the-end-of-an-interview";
 import hireYou from "@/content/blog/why-should-we-hire-you";
 import photo from "@/content/blog/photo-on-cv";
+import hobbies from "@/content/blog/hobbies-and-interests-on-cv";
 
 // A paragraph may contain inline links written as [text](/path or https://...).
 export type Block =
@@ -41,7 +42,7 @@ export type Post = {
 };
 
 // Newest first.
-export const POSTS: Post[] = [photo, hireYou, interviewQuestions, starMethod, skills, noExperience, weakness, tailorCv, careerChange, tellMe, coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
+export const POSTS: Post[] = [hobbies, photo, hireYou, interviewQuestions, starMethod, skills, noExperience, weakness, tailorCv, careerChange, tellMe, coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
 
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
