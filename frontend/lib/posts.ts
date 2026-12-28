@@ -25,6 +25,7 @@ import salary from "@/content/blog/salary-expectations-interview";
 import chatgptCv from "@/content/blog/chatgpt-cv";
 import education from "@/content/blog/education-on-cv";
 import workExperience from "@/content/blog/work-experience-on-cv";
+import cvFormat from "@/content/blog/cv-format";
 
 // A paragraph may contain inline links written as [text](/path or https://...).
 export type Block =
@@ -48,7 +49,7 @@ export type Post = {
 };
 
 // Newest first.
-export const POSTS: Post[] = [workExperience, education, chatgptCv, salary, thankYou, references, hobbies, photo, hireYou, interviewQuestions, starMethod, skills, noExperience, weakness, tailorCv, careerChange, tellMe, coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
+export const POSTS: Post[] = [cvFormat, workExperience, education, chatgptCv, salary, thankYou, references, hobbies, photo, hireYou, interviewQuestions, starMethod, skills, noExperience, weakness, tailorCv, careerChange, tellMe, coverLetter, cvVsResume, careerGap, quantify, commonMistakes, actionVerbs, atsCv, cvSummary, cvLength];
 
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
